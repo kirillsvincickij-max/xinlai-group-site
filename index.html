@@ -76,6 +76,24 @@
  .geo-map-svg .city-label{font-size:9px}
  .geo-map-svg .country-label{font-size:11px}
 }
+
+/* City names: clean typography, deliberately no outline */
+.geo-map-svg .city-label,
+.geo-map-svg .city.major .city-label{
+  font-family:Manrope,Inter,sans-serif !important;
+  font-size:8px !important;
+  font-weight:500 !important;
+  letter-spacing:.01em !important;
+  fill:#c1d0d8 !important;
+  opacity:.78 !important;
+  stroke:none !important;
+  stroke-width:0 !important;
+  paint-order:normal !important;
+}
+@media(max-width:900px){
+  .geo-map-svg .city-label,
+  .geo-map-svg .city.major .city-label{font-size:8px !important}
+}
 @media(prefers-reduced-motion:reduce){.geo-map-svg .route-dash,.geo-map-svg .city-pulse{animation:none}}
 </style>
 </head>
