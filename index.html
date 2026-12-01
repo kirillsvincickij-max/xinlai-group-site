@@ -356,6 +356,14 @@ html{scroll-behavior:smooth}
 </section>
 <section class="contact" id="contacts"><div class="wrap"><div class="contact-box"><div><span class="eyebrow">Начнём сотрудничество</span><h2>Расскажите, что вы хотите найти в Китае</h2><p>Отправьте краткое описание товара или задачи. Обсудим возможные варианты работы и следующие шаги.</p></div><div class="contact-action"><a class="btn" href="https://t.me/caizhu666" target="_blank" rel="noopener">Написать в Telegram&nbsp; →</a><small>@caizhu666 · Предпочтительный способ связи</small></div></div></div></section>
 </main>
+
+<footer><div class="wrap foot"><a class="foot-brand" href="#top"><img src="assets/xinlai-logo.svg" alt=""><b>XINLAI GROUP</b></a><span>International Sourcing &amp; Trade</span><div class="foot-links"><a href="#services">Услуги</a><a href="#about">О компании</a><a href="#contacts">Контакты</a><a href="https://t.me/caizhu666" target="_blank" rel="noopener">Telegram</a></div><span>© <span id="year"></span> XINLAI GROUP</span></div></footer>
+<script>
+const t=document.querySelector('.toggle'),n=document.querySelector('.links');
+t.addEventListener('click',()=>{const open=n.classList.toggle('open');t.setAttribute('aria-expanded',String(open));t.textContent=open?'×':'☰'});
+n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+
 /* Lightweight one-time scroll reveal; native browser scrolling remains untouched */
 (()=>{
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -415,12 +423,5 @@ html{scroll-behavior:smooth}
     update();
   }
 })();
-
-<footer><div class="wrap foot"><a class="foot-brand" href="#top"><img src="assets/xinlai-logo.svg" alt=""><b>XINLAI GROUP</b></a><span>International Sourcing &amp; Trade</span><div class="foot-links"><a href="#services">Услуги</a><a href="#about">О компании</a><a href="#contacts">Контакты</a><a href="https://t.me/caizhu666" target="_blank" rel="noopener">Telegram</a></div><span>© <span id="year"></span> XINLAI GROUP</span></div></footer>
-<script>
-const t=document.querySelector('.toggle'),n=document.querySelector('.links');
-t.addEventListener('click',()=>{const open=n.classList.toggle('open');t.setAttribute('aria-expanded',String(open));t.textContent=open?'×':'☰'});
-n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰'}));
-document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body></html>
