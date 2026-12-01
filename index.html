@@ -76,6 +76,31 @@ footer{background:#0b2035;color:#ffffffa8;padding:26px 0}.foot{display:flex;alig
  #geography .map-canvas{transform:translate3d(var(--mx),var(--my),0) scale(1.04)}
 }
 
+
+/* XINLAI GROUP — immersive 3D Eurasia geography section */
+#geography{position:relative;isolation:isolate;overflow:hidden;min-height:650px;padding:0;background:#091b2b;color:#fff}
+#geography:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#091b2b 0%,#0b2032f7 22%,#0b2032d9 35%,#0b20327a 49%,#0b203200 69%),linear-gradient(0deg,#07182799,transparent 23%,transparent 78%,#07182766),radial-gradient(ellipse at 77% 48%,#d18b3020,transparent 48%)}
+#geography:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,25,40,.35),transparent 65%),radial-gradient(ellipse at 80% 50%,transparent 40%,rgba(4,14,24,.4) 100%)}
+#geography .mapbox{position:absolute;inset:0;z-index:0;width:100%;height:100%;min-height:650px;border:0;border-radius:0;box-shadow:none;background:radial-gradient(ellipse at 70% 48%,#244b5a 0%,#102d40 55%,#091b2b 100%);overflow:hidden}
+#geography .map-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#geography .geo-grid{position:relative;z-index:2;width:min(1240px,calc(100% - 64px));min-height:650px;margin:auto;display:flex;align-items:center;pointer-events:none}
+#geography .geo-copy{width:min(490px,43%);padding:75px 0;pointer-events:auto}
+#geography .eyebrow{color:#f0bd62}
+#geography .eyebrow:before{background:#e5a12b}
+#geography h2{color:#fff;font-size:clamp(2rem,3.5vw,3.15rem);line-height:1.13;max-width:470px}
+#geography .geo-copy p{color:#c3d0da!important;line-height:1.9;max-width:445px}
+#geography .tags{display:flex;flex-wrap:wrap;gap:9px}
+#geography .tags span{border:1px solid #ffffff36;background:#ffffff0b;color:#edf4f6;border-radius:30px;padding:7px 13px}
+#geography .map-coordinates,#geography .map-legend,#geography .map-status{position:absolute;z-index:3;color:#dce9ed;font:600 .58rem/1.7 Inter,sans-serif;letter-spacing:.16em;text-shadow:0 2px 12px #020b13;pointer-events:none}
+#geography .map-coordinates{right:34px;top:26px;text-align:right;color:#c5dce2}
+#geography .map-legend{right:34px;bottom:25px;color:#f2d69b}
+#geography .map-status{right:34px;top:68px;color:#a8e4d4}
+#geography .map-status:before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 1px 0;border-radius:50%;background:#7be0bd;box-shadow:0 0 12px #7be0bd}
+#geography .map-fallback{background:radial-gradient(ellipse at 75% 50%,#254d5d,#091b2b 75%)}
+@media(max-width:900px){#geography,#geography .mapbox,#geography .geo-grid{min-height:600px}#geography:before{background:linear-gradient(90deg,#091b2bf5 0%,#0b2032e8 34%,#0b203288 67%,#0b203222 100%),linear-gradient(0deg,#07182799,transparent 25%,transparent 80%,#07182755)}#geography .geo-grid{width:calc(100% - 52px)}#geography .geo-copy{width:min(440px,58%)}}
+@media(max-width:700px){#geography,#geography .mapbox,#geography .geo-grid{min-height:690px}#geography:before{background:linear-gradient(180deg,#091b2bf5 0%,#0b2032e8 35%,#0b20327a 57%,#0b203211 100%),linear-gradient(0deg,#071827aa,transparent 32%)}#geography .geo-grid{width:calc(100% - 40px);align-items:flex-start}#geography .geo-copy{width:100%;padding:50px 0 0}#geography h2{font-size:2rem;max-width:380px}#geography .geo-copy p{font-size:.9rem;max-width:390px}#geography .map-coordinates{right:17px;top:auto;bottom:70px;font-size:.48rem}#geography .map-legend{right:17px;bottom:20px;font-size:.48rem}#geography .map-status{right:17px;top:18px;font-size:.48rem}}
+@media(prefers-reduced-motion:reduce){#geography .map-canvas{transition:none}}
+
 </style>
 </head>
 <body>
@@ -104,54 +129,110 @@ footer{background:#0b2035;color:#ffffffa8;padding:26px 0}.foot{display:flex;alig
 <section class="process" id="process"><div class="wrap"><div class="head"><span class="eyebrow">Понятный процесс</span><h2>От запроса до отправки</h2><p>Состав и последовательность работ согласовываем индивидуально под задачу клиента.</p></div><div class="steps">
 <div class="step"><div class="num">01</div><h3>Запрос</h3><p>Вы описываете товар, требования, количество и желаемые сроки.</p></div><div class="step"><div class="num">02</div><h3>Поиск</h3><p>Подбираем потенциальных поставщиков и собираем предложения.</p></div><div class="step"><div class="num">03</div><h3>Согласование</h3><p>Уточняем цены, характеристики, условия и сроки производства.</p></div><div class="step"><div class="num">04</div><h3>Закупка и проверка</h3><p>Координируем заказ и согласованные проверки товара.</p></div><div class="step"><div class="num">05</div><h3>Логистика</h3><p>Организуем взаимодействие по консолидации и отправке груза.</p></div>
 </div></div></section>
-<section id="geography"><div class="wrap geo-grid"><div class="geo-copy"><span class="eyebrow">География работы</span><h2>Китай — страны СНГ и другие рынки</h2><p style="color:var(--muted)">Помогаем организовать закупки в Китае для клиентов, работающих в России, Казахстане, Беларуси и других странах. Маршрут и условия доставки определяются под каждый запрос.</p><div class="tags"><span>Россия</span><span>Казахстан</span><span>Беларусь</span><span>Другие страны СНГ</span></div></div><div class="mapbox" role="img" aria-label="Анимированная географически точная карта глобальной логистической сети с маршрутом из Китая в страны СНГ"><div class="map-coordinates">ГЛОБАЛЬНАЯ ЛОГИСТИЧЕСКАЯ СЕТЬ<br>ЕВРАЗИЯ · КИТАЙ — СНГ</div><span class="map-label cis">СТРАНЫ СНГ</span><span class="map-label cn">КИТАЙ · ШАНХАЙ</span><canvas class="map-canvas" aria-hidden="true"></canvas><div class="map-legend">КИТАЙ → СНГ · ТОРГОВЫЙ МАРШРУТ</div><div class="map-status">СЕТЬ АКТИВНА</div></div></div></section>
+<section id="geography"><div class="mapbox" aria-label="Объёмная интерактивная карта Евразии с логистическими маршрутами из Китая в страны СНГ"><canvas class="map-canvas" aria-hidden="true"></canvas><div class="map-coordinates">МЕЖДУНАРОДНАЯ ЛОГИСТИЧЕСКАЯ СЕТЬ<br>ЕВРАЗИЯ · КИТАЙ — СНГ</div><div class="map-legend">ОСНОВНЫЕ ТОРГОВЫЕ МАРШРУТЫ</div><div class="map-status">СЕТЬ АКТИВНА</div></div><div class="wrap geo-grid"><div class="geo-copy"><span class="eyebrow">География работы</span><h2>Китай — страны СНГ и другие рынки</h2><p>Помогаем организовать закупки в Китае для клиентов, работающих в России, Казахстане, Беларуси и других странах. Маршрут и условия доставки определяются под каждый запрос.</p><div class="tags"><span>Россия</span><span>Казахстан</span><span>Беларусь</span><span>Другие страны СНГ</span></div></div></div></section>
 <section class="contact" id="contacts"><div class="wrap"><div class="contact-box"><div><span class="eyebrow">Начнём сотрудничество</span><h2>Расскажите, что вы хотите найти в Китае</h2><p>Отправьте краткое описание товара или задачи. Обсудим возможные варианты работы и следующие шаги.</p></div><div class="contact-action"><a class="btn" href="https://t.me/caizhu666" target="_blank" rel="noopener">Написать в Telegram&nbsp; →</a><small>@caizhu666 · Предпочтительный способ связи</small></div></div></div></section>
 </main>
 <footer><div class="wrap foot"><a class="foot-brand" href="#top"><img src="assets/xinlai-logo.svg" alt=""><b>XINLAI GROUP</b></a><span>International Sourcing &amp; Trade</span><div class="foot-links"><a href="#services">Услуги</a><a href="#about">О компании</a><a href="#contacts">Контакты</a><a href="https://t.me/caizhu666" target="_blank" rel="noopener">Telegram</a></div><span>© <span id="year"></span> XINLAI GROUP</span></div></footer>
 <script>
 const t=document.querySelector('.toggle'),n=document.querySelector('.links');t.addEventListener('click',()=>{let o=n.classList.toggle('open');t.setAttribute('aria-expanded',String(o));t.textContent=o?'×':'☰'});n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰'}));document.getElementById('year').textContent=new Date().getFullYear();
 (()=>{
- const box=document.querySelector('.mapbox'),canvas=box&&box.querySelector('canvas');if(!box||!canvas)return;
- const ctx=canvas.getContext('2d',{alpha:true}),reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- let W=900,H=470,dpr=1,features=[],borders=null,ready=false,raf=0,start=performance.now(),mouseX=0,mouseY=0;
- const cities=[{n:'Шанхай',lon:121.47,lat:31.23,c:'#f5b84f',r:4},{n:'Пекин',lon:116.4,lat:39.9,c:'#f0a52b',r:3},{n:'Шэньчжэнь',lon:114.06,lat:22.54,c:'#f0a52b',r:2.5},{n:'Алматы',lon:76.9,lat:43.24,c:'#42bde0',r:3.3},{n:'Астана',lon:71.43,lat:51.16,c:'#42bde0',r:2.8},{n:'Москва',lon:37.62,lat:55.75,c:'#e6b65c',r:3.4},{n:'Минск',lon:27.56,lat:53.9,c:'#42bde0',r:2.4},{n:'Ташкент',lon:69.24,lat:41.3,c:'#42bde0',r:2.5},{n:'Новосибирск',lon:82.92,lat:55.03,c:'#e6b65c',r:2.5},{n:'Владивосток',lon:131.9,lat:43.12,c:'#42bde0',r:2.3},{n:'Урумчи',lon:87.62,lat:43.82,c:'#f0a52b',r:2.5},{n:'Гуанчжоу',lon:113.26,lat:23.13,c:'#f0a52b',r:2.2},{n:'Варшава',lon:21.01,lat:52.23,c:'#e6b65c',r:2.2},{n:'Баку',lon:49.87,lat:40.41,c:'#42bde0',r:2.2},{n:'Тбилиси',lon:44.79,lat:41.72,c:'#42bde0',r:2.1}];
- const routes=[{from:0,to:3,color:'#f0b74e',bend:-.14,dur:7},{from:0,to:5,color:'#42bde0',bend:-.2,dur:9},{from:0,to:4,color:'#e9a83b',bend:-.12,dur:8},{from:0,to:6,color:'#42bde0',bend:-.22,dur:10},{from:0,to:7,color:'#e9a83b',bend:-.09,dur:7.5}];
- function project(lon,lat){return {x:(lon+180)/360*W,y:(82-lat)/145*H};}
- function pathPoly(rings){ctx.beginPath();for(const ring of rings){ring.forEach((p,i)=>{const q=project(p[0],p[1]);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y)});ctx.closePath()}}
- function drawFeature(f,fill,stroke){const g=f.geometry;if(!g)return;const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];ctx.beginPath();for(const poly of polys){for(const ring of poly){ring.forEach((p,i)=>{const q=project(p[0],p[1]);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y)});ctx.closePath()}}if(fill){ctx.fillStyle=fill;ctx.fill('evenodd')}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.55;ctx.stroke()}}
- function bezier(a,b,bend){const p=project(a.lon,a.lat),q=project(b.lon,b.lat),dx=q.x-p.x,dy=q.y-p.y;return {p,q,c:{x:(p.x+q.x)/2-dy*bend,y:(p.y+q.y)/2+dx*bend}}}
- function curvePoint(v,t){const u=1-t;return {x:u*u*v.p.x+2*u*t*v.c.x+t*t*v.q.x,y:u*u*v.p.y+2*u*t*v.c.y+t*t*v.q.y}}
- function glowDot(x,y,r,color,alpha=1){ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor=color;ctx.shadowBlur=r*5;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.restore()}
- function render(now){const time=(now-start)/1000;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
- const bg=ctx.createRadialGradient(W*.55,H*.47,20,W*.52,H*.5,W*.75);bg.addColorStop(0,'rgba(40,78,94,.32)');bg.addColorStop(1,'rgba(3,13,22,0)');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
- if(ready){for(const f of features){const id=String(f.id).padStart(3,'0');let fill='rgba(78,128,145,.23)',stroke='rgba(147,190,197,.16)';if(id==='156'){fill='rgba(231,158,54,.36)';stroke='rgba(255,194,94,.8)'}else if(['643','398','112','417','860','051','268','498'].includes(id)){fill='rgba(65,150,171,.27)';stroke='rgba(115,210,220,.46)'}drawFeature(f,fill,stroke)}}
- // latitude/longitude graticule
- ctx.save();ctx.strokeStyle='rgba(142,190,198,.075)';ctx.lineWidth=.7;for(let lon=-150;lon<=180;lon+=30){const x=project(lon,0).x;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let lat=-45;lat<=75;lat+=15){const y=project(0,lat).y;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.restore();
- // ambient trade connections
- const links=[[1,10],[10,8],[8,4],[4,3],[3,5],[5,6],[1,11],[11,9],[5,12],[5,13],[13,7]];
- ctx.save();ctx.lineWidth=1;links.forEach((pair,i)=>{const a=cities[pair[0]],b=cities[pair[1]],v=bezier(a,b,-.05);ctx.beginPath();ctx.moveTo(v.p.x,v.p.y);ctx.quadraticCurveTo(v.c.x,v.c.y,v.q.x,v.q.y);ctx.strokeStyle=i%3===0?'rgba(240,165,43,.23)':'rgba(66,189,224,.2)';ctx.stroke()});ctx.restore();
- // principal animated routes
- routes.forEach((route,ri)=>{const v=bezier(cities[route.from],cities[route.to],route.bend),gold=route.color==='#f0b74e'||route.color==='#e9a83b';ctx.save();ctx.beginPath();ctx.moveTo(v.p.x,v.p.y);ctx.quadraticCurveTo(v.c.x,v.c.y,v.q.x,v.q.y);ctx.strokeStyle=gold?'rgba(240,165,43,.16)':'rgba(66,189,224,.16)';ctx.lineWidth=11;ctx.shadowColor=route.color;ctx.shadowBlur=15;ctx.stroke();ctx.beginPath();ctx.moveTo(v.p.x,v.p.y);ctx.quadraticCurveTo(v.c.x,v.c.y,v.q.x,v.q.y);ctx.strokeStyle=route.color;ctx.globalAlpha=.78;ctx.lineWidth=1.5;ctx.setLineDash([2,5]);ctx.lineDashOffset=-time*15;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
- for(let j=0;j<3;j++){const phase=(time/route.dur+j/3+ri*.13)%1,pt=curvePoint(v,phase),r=j===0?2.8:1.8;glowDot(pt.x,pt.y,r,j%2===0?'#fff0c4':route.color,.95)}
- ctx.restore()});
- // city lights and pulse rings
- cities.forEach((city,i)=>{const p=project(city.lon,city.lat),pulse=(Math.sin(time*2.1+i*1.7)+1)/2;glowDot(p.x,p.y,city.r,city.c,.68+pulse*.3);ctx.save();ctx.strokeStyle=city.c;ctx.globalAlpha=.12+pulse*.23;ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,city.r+4+pulse*5,0,Math.PI*2);ctx.stroke();ctx.restore()});
- // main hubs
- [0,3,5].forEach((idx,i)=>{const p=project(cities[idx].lon,cities[idx].lat),pulse=(Math.sin(time*2.5+i)+1)/2;ctx.save();ctx.strokeStyle=i===0?'#ffc766':'#72d9ed';ctx.globalAlpha=.48*(1-pulse*.65);ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(p.x,p.y,8+pulse*13,0,Math.PI*2);ctx.stroke();ctx.restore();glowDot(p.x,p.y,4.2,i===0?'#ffc766':'#9defff',1)});
- // Подписи стран и городов на русском языке
- const countryLabels=[['РОССИЯ',95,61],['КИТАЙ',104,35],['КАЗАХСТАН',68,47],['МОНГОЛИЯ',104,47],['БЕЛАРУСЬ',28,54],['УЗБЕКИСТАН',64,41],['ИНДИЯ',79,23],['ИРАН',53,32],['ТУРЦИЯ',35,39],['ПОЛЬША',19,52]];
- ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 9px Inter,Arial,sans-serif';countryLabels.forEach(([label,lon,lat])=>{const p=project(lon,lat);ctx.shadowColor='#071827';ctx.shadowBlur=5;ctx.fillStyle='rgba(236,243,239,.76)';ctx.fillText(label,p.x,p.y)});ctx.restore();
- const cityLabelIds=[0,3,4,5,6,7,8,9,10,11,12,13,14];
- ctx.save();ctx.font='500 8px Inter,Arial,sans-serif';ctx.textBaseline='middle';ctx.fillStyle='rgba(236,246,248,.88)';ctx.shadowColor='#071827';ctx.shadowBlur=5;cityLabelIds.forEach(i=>{const city=cities[i],p=project(city.lon,city.lat);ctx.textAlign='left';ctx.fillText(city.n,p.x+6,p.y-7)});ctx.restore();
- 
- // fine atmospheric particles, fixed positions animated in place
- for(let i=0;i<42;i++){const x=((i*173.7)%W),y=((i*91.3)%H),alpha=.12+.16*(.5+.5*Math.sin(time*.7+i));glowDot(x,y,.65,i%4===0?'#f0a52b':'#8bd9e8',alpha)}
- if(!reduce)raf=requestAnimationFrame(render)}
- function resize(){const r=box.getBoundingClientRect();W=Math.max(300,r.width);H=Math.max(260,r.height);dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);canvas.style.width=W+'px';canvas.style.height=H+'px';if(reduce)render(performance.now())}
- async function init(){try{await new Promise((resolve,reject)=>{if(window.topojson)return resolve();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js';s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});const res=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',{cache:'force-cache'});if(!res.ok)throw new Error('World map data unavailable');const world=await res.json();features=topojson.feature(world,world.objects.countries).features;ready=true}catch(e){console.warn('World map could not load:',e)}resize();if(reduce)render(performance.now());else raf=requestAnimationFrame(render)}
- const ro=new ResizeObserver(resize);ro.observe(box);document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf)cancelAnimationFrame(raf);else if(!document.hidden&&!reduce){start=performance.now();raf=requestAnimationFrame(render)}});
- if(!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){let move=0;box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;if(move)cancelAnimationFrame(move);move=requestAnimationFrame(()=>{box.style.setProperty('--mx',(-x*7).toFixed(1)+'px');box.style.setProperty('--my',(-y*5).toFixed(1)+'px')})});box.addEventListener('pointerleave',()=>{box.style.setProperty('--mx','0px');box.style.setProperty('--my','0px')})}
- init();
+ const section=document.querySelector('#geography'),box=section&&section.querySelector('.mapbox'),canvas=box&&box.querySelector('canvas');if(!section||!box||!canvas)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const cities=[
+  {n:'Шанхай',lon:121.47,lat:31.23,c:0xffb94f},{n:'Пекин',lon:116.4,lat:39.9,c:0xe9a33b},{n:'Шэньчжэнь',lon:114.06,lat:22.54,c:0xe9a33b},
+  {n:'Алматы',lon:76.9,lat:43.24,c:0x65cde5},{n:'Астана',lon:71.43,lat:51.16,c:0x65cde5},{n:'Москва',lon:37.62,lat:55.75,c:0xe8c27a},
+  {n:'Минск',lon:27.56,lat:53.9,c:0x65cde5},{n:'Ташкент',lon:69.24,lat:41.3,c:0x65cde5},{n:'Новосибирск',lon:82.92,lat:55.03,c:0xe8c27a},
+  {n:'Владивосток',lon:131.9,lat:43.12,c:0x65cde5},{n:'Урумчи',lon:87.62,lat:43.82,c:0xe9a33b},{n:'Гуанчжоу',lon:113.26,lat:23.13,c:0xe9a33b},
+  {n:'Бишкек',lon:74.6,lat:42.87,c:0x65cde5},{n:'Баку',lon:49.87,lat:40.41,c:0x65cde5},{n:'Тбилиси',lon:44.79,lat:41.72,c:0x65cde5}
+ ];
+ const routes=[[0,3,0xe9a33b],[0,4,0x68cde4],[0,5,0xe9a33b],[0,6,0x68cde4],[0,7,0xe9a33b],[0,12,0x68cde4],[0,13,0xe9a33b],[0,14,0x68cde4]];
+ let renderer,scene,camera,terrain,raf=0,clockStart=performance.now(),particles=[],routeCurves=[],nodes=[],mouse={x:0,y:0},target={x:0,y:0},w=0,h=0,disposed=false;
+ const LON0=15,LON1=145,LAT0=10,LAT1=78,MW=130,MH=68;
+ const xy=(lon,lat)=>({x:(lon-LON0)/(LON1-LON0)*MW-MW/2,y:(lat-LAT0)/(LAT1-LAT0)*MH-MH/2});
+ function heightAt(lon,lat){
+  const g=(x,y,sx,sy,a)=>a*Math.exp(-(((lon-x)/sx)**2+((lat-y)/sy)**2));
+  let h0=0;
+  h0+=g(86,28,18,3.8,5.6)+g(91,31,16,5,4.2); // Himalaya / Tibetan plateau
+  h0+=g(79,40,13,4.5,3.7)+g(88,43,17,5,3.1); // Tian Shan / Kunlun
+  h0+=g(95,48,15,7,3.4)+g(104,48,14,7,2.2); // Altai and Sayan
+  h0+=g(60,43,15,4,2.2)+g(52,37,9,5,2.1); // Central Asian ranges
+  h0+=g(40,61,12,10,1.8)+g(112,60,18,10,1.6); // Urals / Siberian uplands
+  h0+=g(108,25,10,7,1.2)+g(105,35,18,8,1.4);
+  const wave=(Math.sin(lon*.42+lat*.19)*Math.cos(lat*.63-lon*.12)+Math.sin(lon*.91+lat*.7)*.35)*.28;
+  return Math.max(-.12,h0+wave);
+ }
+ function makeTexture(){
+  const c=document.createElement('canvas');c.width=1024;c.height=560;const x=c.getContext('2d'),im=x.createImageData(c.width,c.height);
+  for(let y=0;y<c.height;y++)for(let xx=0;xx<c.width;xx++){
+   const lon=LON0+xx/c.width*(LON1-LON0),lat=LAT1-y/c.height*(LAT1-LAT0),e=heightAt(lon,lat),n=(Math.sin(xx*.13+y*.09)+Math.sin(xx*.037-y*.17))*4;
+   const i=(y*c.width+xx)*4,land=e>2.7?[111,119,108]:e>1.5?[83,112,112]:e>.65?[49,91,99]:[28,66,82];
+   im.data[i]=Math.max(0,land[0]+n);im.data[i+1]=Math.max(0,land[1]+n);im.data[i+2]=Math.max(0,land[2]+n);im.data[i+3]=255;
+  }
+  x.putImageData(im,0,0);
+  const shade=x.createLinearGradient(0,0,0,560);shade.addColorStop(0,'rgba(9,27,42,.35)');shade.addColorStop(.5,'rgba(9,27,42,0)');shade.addColorStop(1,'rgba(9,27,42,.22)');x.fillStyle=shade;x.fillRect(0,0,1024,560);
+  return new THREE.CanvasTexture(c);
+ }
+ function point3(lon,lat,lift=0){const p=xy(lon,lat);return new THREE.Vector3(p.x,p.y,heightAt(lon,lat)+lift)}
+ function addGlowSprite(pos,color,size){
+  const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,1,64,64,62);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.12,'rgba(255,255,255,.9)');g.addColorStop(.24,'rgba(255,255,255,.42)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);
+  const tex=new THREE.CanvasTexture(c),mat=new THREE.SpriteMaterial({map:tex,color,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}),s=new THREE.Sprite(mat);s.position.copy(pos);s.scale.set(size,size,1);scene.add(s);return s;
+ }
+ function initScene(){
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(box.clientWidth,box.clientHeight,false);renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+  scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0b1c2a,.006);
+  camera=new THREE.PerspectiveCamera(36,box.clientWidth/box.clientHeight,.1,500);camera.position.set(0,-22,125);camera.lookAt(0,0,0);
+  scene.add(new THREE.AmbientLight(0x9bb7c8,.72));const key=new THREE.DirectionalLight(0xffd49a,1.35);key.position.set(-35,-15,75);scene.add(key);const rim=new THREE.DirectionalLight(0x48a9c5,.85);rim.position.set(48,42,38);scene.add(rim);
+  const geo=new THREE.PlaneGeometry(MW,MH,260,136),pos=geo.attributes.position,colors=[];
+  for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),lon=LON0+(x+MW/2)/MW*(LON1-LON0),lat=LAT0+(y+MH/2)/MH*(LAT1-LAT0),z=heightAt(lon,lat);pos.setZ(i,z);const ridge=Math.min(1,z/6),col=new THREE.Color().setRGB(.12+ridge*.25,.27+ridge*.28,.34+ridge*.24);colors.push(col.r,col.g,col.b)}
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
+  const mat=new THREE.MeshStandardMaterial({map:makeTexture(),vertexColors:true,roughness:.92,metalness:.08});terrain=new THREE.Mesh(geo,mat);terrain.rotation.x=-.045;scene.add(terrain);
+  // subtle elevation grid
+  const grid=new THREE.GridHelper(130,26,0x7db5c2,0x7db5c2);grid.position.z=-.18;grid.material.transparent=true;grid.material.opacity=.07;scene.add(grid);
+  cities.forEach((city,i)=>{const p=point3(city.lon,city.lat,.38),core=new THREE.Mesh(new THREE.SphereGeometry(i===0? .48:.27,12,10),new THREE.MeshBasicMaterial({color:city.c}));core.position.copy(p);scene.add(core);const glow=addGlowSprite(p,city.c,i===0?10:6);nodes.push({core,glow,phase:i*.8})});
+  routes.forEach((r,ri)=>{
+   const a=cities[r[0]],b=cities[r[1]],p1=point3(a.lon,a.lat,.55),p2=point3(b.lon,b.lat,.55),mid=p1.clone().lerp(p2,.5);mid.z+=7+ri%3*1.6;
+   const curve=new THREE.QuadraticBezierCurve3(p1,mid,p2);routeCurves.push({curve,color:r[2],duration:7+ri*.7,phase:ri*.17});
+   const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,64,.075,6,false),new THREE.MeshBasicMaterial({color:r[2],transparent:true,opacity:.72}));scene.add(tube);
+   const halo=new THREE.Mesh(new THREE.TubeGeometry(curve,64,.22,6,false),new THREE.MeshBasicMaterial({color:r[2],transparent:true,opacity:.105,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(halo);
+  });
+  // tiny moving light particles over the route curves
+  routeCurves.forEach((r,i)=>{for(let j=0;j<3;j++){const s=new THREE.Mesh(new THREE.SphereGeometry(j===0?.19:.12,8,8),new THREE.MeshBasicMaterial({color:j===0?0xffefc6:r.color}));scene.add(s);particles.push({mesh:s,route:r,offset:j/3})}});
+  // geographic outlines from real country polygons
+  loadBorders();
+ }
+ async function loadBorders(){
+  try{
+   await new Promise((ok,no)=>{if(window.topojson)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+   const response=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',{cache:'force-cache'});if(!response.ok)throw Error('map data');const world=await response.json(),features=topojson.feature(world,world.objects.countries).features;
+   features.forEach(f=>{
+    const id=String(f.id).padStart(3,'0'),isChina=id==='156',isCis=['643','398','112','417','860','051','268','498'].includes(id),geom=f.geometry;if(!geom)return;
+    const polys=geom.type==='Polygon'?[geom.coordinates]:geom.type==='MultiPolygon'?geom.coordinates:[];
+    polys.forEach(poly=>poly.forEach(ring=>{
+     const pts=[];ring.forEach(pair=>{const lon=pair[0],lat=pair[1];if(lon>=LON0&&lon<=LON1&&lat>=LAT0&&lat<=LAT1)pts.push(point3(lon,lat,.22))});
+     if(pts.length<2)return;const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:isChina?0xffbd58:isCis?0x75d4e8:0xb6cbd0,transparent:true,opacity:isChina?.9:isCis?.65:.19}));scene.add(line);
+     if(isChina||isCis){const halo=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:isChina?0xffa52f:0x42bde0,transparent:true,opacity:.14}));halo.scale.set(1,1,1.012);scene.add(halo)}
+    }));
+   });
+  }catch(e){console.warn('Country outlines unavailable',e)}
+ }
+ function resize(){if(!renderer||!camera)return;const r=box.getBoundingClientRect();w=Math.max(300,r.width);h=Math.max(260,r.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ function animate(now){
+  if(disposed)return;const t=(now-clockStart)/1000;target.x=mouse.x;target.y=mouse.y;camera.position.x+=(target.x*5-camera.position.x)*.025;camera.position.y+=(-22-target.y*3-camera.position.y)*.025;camera.lookAt(0,0,0);
+  nodes.forEach(n=>{const pulse=.5+.5*Math.sin(t*1.8+n.phase);n.glow.material.opacity=.62+pulse*.32;n.glow.scale.setScalar((n.phase===0?10:6)*(1+pulse*.09))});
+  particles.forEach(p=>{const u=(t/p.route.duration+p.offset+p.route.phase)%1;p.mesh.position.copy(p.route.curve.getPoint(u))});
+  renderer.render(scene,camera);if(!reduced)raf=requestAnimationFrame(animate);
+ }
+ async function boot(){
+  try{
+   await new Promise((ok,no)=>{if(window.THREE)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+   if(disposed)return;initScene();resize();animate(performance.now());
+  }catch(e){console.error('3D map could not initialize',e);box.classList.add('map-fallback')}
+ }
+ const observer=new ResizeObserver(resize);observer.observe(box);
+ if(!reduced&&matchMedia('(hover:hover) and (pointer:fine)').matches){box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width-.5;mouse.y=(e.clientY-r.top)/r.height-.5});box.addEventListener('pointerleave',()=>{mouse.x=0;mouse.y=0})}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf)cancelAnimationFrame(raf);else if(!document.hidden&&!reduced&&renderer){clockStart=performance.now();raf=requestAnimationFrame(animate)}});
+ window.addEventListener('pagehide',()=>{disposed=true;if(raf)cancelAnimationFrame(raf);observer.disconnect();if(renderer)renderer.dispose()},{once:true});
+ boot();
 })();
 </script>
 </body></html>
