@@ -82,7 +82,7 @@ footer{background:#0b2035;color:#ffffffa8;padding:26px 0}.foot{display:flex;alig
 #geography:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#091b2b 0%,#0b2032f7 22%,#0b2032d9 35%,#0b20327a 49%,#0b203200 69%),linear-gradient(0deg,#07182799,transparent 23%,transparent 78%,#07182766),radial-gradient(ellipse at 77% 48%,#d18b3020,transparent 48%)}
 #geography:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,25,40,.35),transparent 65%),radial-gradient(ellipse at 80% 50%,transparent 40%,rgba(4,14,24,.4) 100%)}
 #geography .mapbox{position:absolute;inset:0;z-index:0;width:100%;height:100%;min-height:650px;border:0;border-radius:0;box-shadow:none;background:radial-gradient(ellipse at 70% 48%,#244b5a 0%,#102d40 55%,#091b2b 100%);overflow:hidden}
-#geography .map-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#geography .map-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;transform:none!important;image-rendering:auto;}
 #geography .geo-grid{position:relative;z-index:2;width:min(1240px,calc(100% - 64px));min-height:650px;margin:auto;display:flex;align-items:center;pointer-events:none}
 #geography .geo-copy{width:min(490px,43%);padding:75px 0;pointer-events:auto}
 #geography .eyebrow{color:#f0bd62}
@@ -162,7 +162,7 @@ const t=document.querySelector('.toggle'),n=document.querySelector('.links');t.a
   return Math.max(-.12,h0+wave);
  }
  function makeTexture(){
-  const c=document.createElement('canvas');c.width=1024;c.height=560;const x=c.getContext('2d'),im=x.createImageData(c.width,c.height);
+  const c=document.createElement('canvas');c.width=2048;c.height=1120;const x=c.getContext('2d'),im=x.createImageData(c.width,c.height);
   for(let y=0;y<c.height;y++)for(let xx=0;xx<c.width;xx++){
    const lon=LON0+xx/c.width*(LON1-LON0),lat=LAT1-y/c.height*(LAT1-LAT0),e=heightAt(lon,lat),n=(Math.sin(xx*.13+y*.09)+Math.sin(xx*.037-y*.17))*4;
    const i=(y*c.width+xx)*4,land=e>2.7?[111,119,108]:e>1.5?[83,112,112]:e>.65?[49,91,99]:[28,66,82];
@@ -178,14 +178,14 @@ const t=document.querySelector('.toggle'),n=document.querySelector('.links');t.a
   const tex=new THREE.CanvasTexture(c),mat=new THREE.SpriteMaterial({map:tex,color,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}),s=new THREE.Sprite(mat);s.position.copy(pos);s.scale.set(size,size,1);scene.add(s);return s;
  }
  function initScene(){
-  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.setSize(box.clientWidth,box.clientHeight,false);renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.5));renderer.setSize(box.clientWidth,box.clientHeight,false);renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
   scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x0b1c2a,.006);
   camera=new THREE.PerspectiveCamera(36,box.clientWidth/box.clientHeight,.1,500);camera.position.set(0,-22,125);camera.lookAt(0,0,0);
   scene.add(new THREE.AmbientLight(0x9bb7c8,.72));const key=new THREE.DirectionalLight(0xffd49a,1.35);key.position.set(-35,-15,75);scene.add(key);const rim=new THREE.DirectionalLight(0x48a9c5,.85);rim.position.set(48,42,38);scene.add(rim);
-  const geo=new THREE.PlaneGeometry(MW,MH,260,136),pos=geo.attributes.position,colors=[];
+  const geo=new THREE.PlaneGeometry(MW,MH,520,272),pos=geo.attributes.position,colors=[];
   for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i),lon=LON0+(x+MW/2)/MW*(LON1-LON0),lat=LAT0+(y+MH/2)/MH*(LAT1-LAT0),z=heightAt(lon,lat);pos.setZ(i,z);const ridge=Math.min(1,z/6),col=new THREE.Color().setRGB(.12+ridge*.25,.27+ridge*.28,.34+ridge*.24);colors.push(col.r,col.g,col.b)}
   geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
-  const mat=new THREE.MeshStandardMaterial({map:makeTexture(),vertexColors:true,roughness:.92,metalness:.08});terrain=new THREE.Mesh(geo,mat);terrain.rotation.x=-.045;scene.add(terrain);
+  const surfaceTexture=makeTexture();surfaceTexture.anisotropy=renderer.capabilities.getMaxAnisotropy();surfaceTexture.magFilter=THREE.LinearFilter;const mat=new THREE.MeshStandardMaterial({map:surfaceTexture,bumpMap:surfaceTexture,bumpScale:.42,vertexColors:true,roughness:.88,metalness:.06});terrain=new THREE.Mesh(geo,mat);terrain.rotation.x=-.045;scene.add(terrain);
   // subtle elevation grid
   const grid=new THREE.GridHelper(130,26,0x7db5c2,0x7db5c2);grid.position.z=-.18;grid.material.transparent=true;grid.material.opacity=.07;scene.add(grid);
   cities.forEach((city,i)=>{const p=point3(city.lon,city.lat,.38),core=new THREE.Mesh(new THREE.SphereGeometry(i===0? .48:.27,12,10),new THREE.MeshBasicMaterial({color:city.c}));core.position.copy(p);scene.add(core);const glow=addGlowSprite(p,city.c,i===0?10:6);nodes.push({core,glow,phase:i*.8})});
