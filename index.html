@@ -68,8 +68,9 @@
  #geography{min-height:720px}
  #geography .geo-grid{width:calc(100% - 36px);min-height:720px}
  #geography .geo-copy{width:100%;padding:48px 0 0}
- #geography .geo-map-stage{inset:225px -22% -10px -22%}
- #geography .geo-map-svg{min-height:510px;width:144%;margin-left:-22%}
+ /* Keep the complete map inside the phone viewport instead of enlarging and cropping it. */
+ #geography .geo-map-stage{inset:auto 0 0;height:clamp(245px,68vw,320px)}
+ #geography .geo-map-svg{display:block;width:100%;height:100%;min-height:0;margin:0}
  #geography .geo-copy p{max-width:390px}
  #geography .tags{gap:7px}
  #geography .tags span{font-size:.76rem;padding:6px 10px}
@@ -377,6 +378,13 @@ document.getElementById('year').textContent=new Date().getFullYear();
 /* Native scrolling stays in control; reveal runs once per element. */
 (()=>{
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mapSvg=document.querySelector('#geography .geo-map-svg');
+  const syncMapScale=()=>{
+    if(mapSvg) mapSvg.setAttribute('preserveAspectRatio',
+      window.matchMedia('(max-width: 700px)').matches?'xMidYMid meet':'xMidYMid slice');
+  };
+  syncMapScale();
+  window.addEventListener('resize',syncMapScale,{passive:true});
   const selectors=[
     '.hero .eyebrow','.hero h1','.hero p','.hero .hero-actions','.hero .hero-note',
     '.proof-item','.head','.services .card',
