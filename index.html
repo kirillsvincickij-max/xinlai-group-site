@@ -145,31 +145,54 @@
   opacity:.78 !important;
 }
 
-/* Subtle scroll transitions and reveal motion */
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
+/* Natural section hand-offs: restrained gradients only at adjoining edges */
+.proof{
+  background:linear-gradient(180deg,#102b49 0%,#dce5eb 38%,#fff 100%);
 }
-[data-scroll-reveal]{
-  opacity:0;
-  transform:translate3d(0,18px,0);
-  transition:opacity .68s ease,transform .68s cubic-bezier(.2,.65,.25,1);
-  transition-delay:var(--reveal-delay,0ms);
-  will-change:opacity,transform;
+.services{
+  background:linear-gradient(180deg,#fff 0%,#f3f6f8 150px,#f3f6f8 calc(100% - 120px),#fff 100%);
 }
-[data-scroll-reveal="image"]{transform:translate3d(0,10px,0) scale(.985)}
-[data-scroll-reveal].is-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
-@media(prefers-reduced-motion:reduce){
-  [data-scroll-reveal],[data-scroll-reveal="image"]{
-    opacity:1;transform:none;transition:none;will-change:auto
-  }
+#about{
+  background:linear-gradient(180deg,#f3f6f8 0%,#fff 155px,#fff 100%);
 }
-/* Keep reveal motion lightweight on touch devices */
-@media(max-width:900px){
-  [data-scroll-reveal]{transform:translate3d(0,12px,0)}
-  [data-scroll-reveal="image"]{transform:translate3d(0,6px,0) scale(.995)}
+.process{
+  background:linear-gradient(180deg,#fff 0%,#e8eef2 70px,#102b49 190px,#102b49 calc(100% - 135px),#0b2035 100%);
+}
+#geography{
+  background:linear-gradient(180deg,#0b2035 0%,#081b2c 175px,#081b2c 100%);
+}
+.contact{
+  background:linear-gradient(180deg,#081b2c 0%,#183d60 75px,#e5edf1 205px,#f3f6f8 100%);
 }
 
+/* One-time, lightweight scroll reveal */
+[data-scroll-reveal]{
+  opacity:0;
+  transform:translate3d(0,16px,0);
+  transition:opacity .72s ease,transform .72s cubic-bezier(.2,.65,.25,1);
+  transition-delay:var(--reveal-delay,0ms);
+}
+[data-scroll-reveal="image"]{
+  transform:translate3d(0,9px,0) scale(.99);
+}
+[data-scroll-reveal].is-visible{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+}
+#geography .geo-map-stage{
+  translate:0 var(--geo-parallax-y,0px);
+}
+@media(max-width:900px){
+  [data-scroll-reveal]{transform:translate3d(0,11px,0)}
+  [data-scroll-reveal="image"]{transform:translate3d(0,5px,0) scale(.995)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  [data-scroll-reveal],[data-scroll-reveal="image"]{
+    opacity:1;transform:none;transition:none
+  }
+  #geography .geo-map-stage{translate:none}
+}
 </style>
 </head>
 <body>
@@ -365,33 +388,33 @@ t.addEventListener('click',()=>{const open=n.classList.toggle('open');t.setAttri
 n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');t.setAttribute('aria-expanded','false');t.textContent='☰'}));
 document.getElementById('year').textContent=new Date().getFullYear();
 
-/* Lightweight one-time scroll reveal; native browser scrolling remains untouched */
+/* Native scrolling stays in control; reveal runs once per element. */
 (()=>{
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const groups=[
-    ['.hero .eyebrow','.hero h1','.hero p','.hero .hero-actions','.hero .hero-meta'],
-    ['.head','.services .card','#about h2','#about p','#about img','.step','#geography .geo-copy > *','#geography .geo-map-stage','.contact-box > *']
+  const selectors=[
+    '.hero .eyebrow','.hero h1','.hero p','.hero .hero-actions','.hero .hero-note',
+    '.proof-item','.head','.services .card',
+    '#about .about-photo','#about .copy > *',
+    '.step','#geography .geo-copy > *','#geography .geo-map-stage',
+    '.contact-box > *'
   ];
-  const selectors=[...new Set(groups.flat())];
   const targets=new Set();
-  selectors.forEach(selector=>document.querySelectorAll(selector).forEach(el=>{
-    if(el.closest('header,footer'))return;
-    if(el.matches('.hero .hero-actions *,.hero .hero-meta *'))return;
-    targets.add(el);
-  }));
-  document.querySelectorAll('section img,.services .card img,#geography .geo-map-stage').forEach(el=>{
-    if(!el.closest('header,footer'))targets.add(el);
+  selectors.forEach(selector=>{
+    document.querySelectorAll(selector).forEach(el=>{
+      if(!el.closest('header,footer')) targets.add(el);
+    });
   });
   const ordered=[...targets];
-  const parentCounts=new Map();
+  const siblingIndexes=new Map();
   ordered.forEach(el=>{
     const parent=el.parentElement;
-    const index=parentCounts.get(parent)||0;
-    parentCounts.set(parent,index+1);
-    el.dataset.scrollReveal=el.matches('img,#geography .geo-map-stage')?'image':'';
-    el.style.setProperty('--reveal-delay',Math.min(index,5)*90+'ms');
+    const index=siblingIndexes.get(parent)||0;
+    siblingIndexes.set(parent,index+1);
+    el.dataset.scrollReveal=el.matches('.about-photo,#geography .geo-map-stage')?'image':'';
+    el.style.setProperty('--reveal-delay',Math.min(index,5)*100+'ms');
   });
-  if(reduce||!('IntersectionObserver'in window)){
+
+  if(reduce||!('IntersectionObserver' in window)){
     ordered.forEach(el=>el.classList.add('is-visible'));
   }else{
     const observer=new IntersectionObserver(entries=>{
@@ -401,28 +424,32 @@ document.getElementById('year').textContent=new Date().getFullYear();
           observer.unobserve(entry.target);
         }
       });
-    },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+    },{threshold:.1,rootMargin:'0px 0px -7% 0px'});
     ordered.forEach(el=>observer.observe(el));
   }
-  /* Very restrained geography parallax on pointer/large screens only. */
+
+  /* Delicate map parallax on desktop pointer devices; no touch scroll interception. */
   const map=document.querySelector('#geography .geo-map-stage');
   if(map&&!reduce&&window.matchMedia('(min-width: 901px) and (hover: hover)').matches){
     let ticking=false;
     const update=()=>{
       const rect=map.getBoundingClientRect();
-      const vh=window.innerHeight||1;
-      const progress=(rect.top+rect.height/2-vh/2)/vh;
-      map.style.setProperty('--geo-parallax-y',(Math.max(-1,Math.min(1,progress))*-12)+'px');
-      map.style.transform='translate3d(0,var(--geo-parallax-y,0px),0)';
+      const viewport=window.innerHeight||1;
+      const progress=(rect.top+rect.height/2-viewport/2)/viewport;
+      const offset=Math.max(-1,Math.min(1,progress))*-9;
+      map.style.setProperty('--geo-parallax-y',offset.toFixed(1)+'px');
       ticking=false;
     };
     const onScroll=()=>{
-      if(!ticking){window.requestAnimationFrame(update);ticking=true;}
+      if(!ticking){
+        window.requestAnimationFrame(update);
+        ticking=true;
+      }
     };
     window.addEventListener('scroll',onScroll,{passive:true});
     window.addEventListener('resize',onScroll,{passive:true});
     update();
   }
-})();
+})();;
 </script>
 </body></html>
