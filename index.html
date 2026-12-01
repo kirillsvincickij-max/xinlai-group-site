@@ -101,6 +101,13 @@ footer{background:#0b2035;color:#ffffffa8;padding:26px 0}.foot{display:flex;alig
 @media(max-width:700px){#geography,#geography .mapbox,#geography .geo-grid{min-height:690px}#geography:before{background:linear-gradient(180deg,#091b2bf5 0%,#0b2032e8 35%,#0b20327a 57%,#0b203211 100%),linear-gradient(0deg,#071827aa,transparent 32%)}#geography .geo-grid{width:calc(100% - 40px);align-items:flex-start}#geography .geo-copy{width:100%;padding:50px 0 0}#geography h2{font-size:2rem;max-width:380px}#geography .geo-copy p{font-size:.9rem;max-width:390px}#geography .map-coordinates{right:17px;top:auto;bottom:70px;font-size:.48rem}#geography .map-legend{right:17px;bottom:20px;font-size:.48rem}#geography .map-status{right:17px;top:18px;font-size:.48rem}}
 @media(prefers-reduced-motion:reduce){#geography .map-canvas{transition:none}}
 
+
+/* Fix map stacking: the section's dark overlays must sit behind the canvas. */
+#geography{isolation:isolate}
+#geography:before,#geography:after{z-index:1}
+#geography .mapbox{z-index:2}
+#geography .map-canvas{z-index:1}
+#geography .geo-grid{z-index:3}
 </style>
 </head>
 <body>
