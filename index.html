@@ -57,19 +57,19 @@
 @keyframes geoRouteFlow{to{stroke-dashoffset:-260}}
 @keyframes geoHubPulse{0%{opacity:.7;transform:scale(.7)}80%,100%{opacity:0;transform:scale(2.7)}}
 @media(max-width:900px){
- #geography{min-height:760px}
- #geography .geo-grid{width:calc(100% - 48px);min-height:760px;align-items:flex-start}
- #geography .geo-copy{width:min(560px,85%);padding:58px 0 0}
- #geography .geo-map-stage{inset:170px 0 0}
- #geography .geo-map-svg{min-height:590px}
- #geography:before{background:linear-gradient(180deg,#081b2c 0%,#0a2034 24%,#0a2034a8 42%,#0a203400 68%),linear-gradient(0deg,#07182788,transparent 28%)}
+ #geography{min-height:850px}
+ #geography .geo-grid{width:calc(100% - 48px);min-height:850px;display:flex;flex-direction:column;align-items:stretch}
+ #geography .geo-copy{width:100%;max-width:620px;padding:52px 0 0}
+ #geography .geo-map-stage{inset:auto 0 0;height:360px}
+ #geography .geo-map-svg{display:block;width:100%;height:100%;min-height:0}
+ #geography:before{background:linear-gradient(180deg,#081b2c 0%,#0a2034 34%,#0a2034a8 48%,#0a203400 72%),linear-gradient(0deg,#07182788,transparent 28%)}
 }
 @media(max-width:700px){
- #geography{min-height:720px}
- #geography .geo-grid{width:calc(100% - 36px);min-height:720px}
- #geography .geo-copy{width:100%;padding:48px 0 0}
- /* Keep the complete map inside the phone viewport instead of enlarging and cropping it. */
- #geography .geo-map-stage{inset:auto 0 0;height:clamp(245px,68vw,320px)}
+ #geography{min-height:820px}
+ #geography .geo-grid{width:calc(100% - 36px);min-height:820px}
+ #geography .geo-copy{width:100%;padding:44px 0 0}
+ /* Text first; a full-width panoramic map follows beneath it, focused on China and the CIS. */
+ #geography .geo-map-stage{inset:auto 0 0;height:clamp(300px,82vw,350px)}
  #geography .geo-map-svg{display:block;width:100%;height:100%;min-height:0;margin:0}
  #geography .geo-copy p{max-width:390px}
  #geography .tags{gap:7px}
@@ -381,7 +381,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const mapSvg=document.querySelector('#geography .geo-map-svg');
   const syncMapScale=()=>{
     if(mapSvg) mapSvg.setAttribute('preserveAspectRatio',
-      window.matchMedia('(max-width: 700px)').matches?'xMidYMid meet':'xMidYMid slice');
+      window.matchMedia('(max-width: 900px)').matches?'xMidYMid slice':'xMidYMid slice');
   };
   syncMapScale();
   window.addEventListener('resize',syncMapScale,{passive:true});
