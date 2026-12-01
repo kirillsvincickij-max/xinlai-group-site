@@ -169,6 +169,29 @@ html{scroll-behavior:smooth}
   [data-scroll-reveal]{transform:translate3d(0,12px,0)}
   [data-scroll-reveal="image"]{transform:translate3d(0,6px,0) scale(.995)}
 }
+
+/* Gentle background hand-offs between major sections */
+.proof{
+  background:linear-gradient(180deg,#102b49 0%,#dce5eb 42%,#fff 100%);
+}
+.services{
+  background:linear-gradient(180deg,#fff 0%,#f3f6f8 105px,#f3f6f8 calc(100% - 105px),#fff 100%);
+}
+#about{
+  background:linear-gradient(180deg,#f3f6f8 0%,#fff 145px,#fff 100%);
+}
+.process{
+  background:linear-gradient(180deg,#fff 0%,#e4ebef 58px,#183d60 145px,#102b49 225px);
+}
+#geography{
+  background:linear-gradient(180deg,#102b49 0%,#0d263b 125px,#081b2c 260px);
+}
+.contact{
+  background:linear-gradient(180deg,#081b2c 0%,#183d60 58px,#e5edf1 175px,#f3f6f8 270px);
+}
+@media(prefers-reduced-motion:reduce){
+  .proof,.services,#about,.process,#geography,.contact{background-attachment:scroll}
+}
 </style>
 </head>
 <body>
