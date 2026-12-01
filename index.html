@@ -40,6 +40,42 @@ footer{background:#0b2035;color:#ffffffa8;padding:26px 0}.foot{display:flex;alig
 @media(max-width:900px){#geography .geo-grid{grid-template-columns:1fr;gap:28px}.mapbox{min-height:390px}.links{gap:15px}.links a{font-size:.82rem}.about-grid,.geo-grid{gap:35px}.steps{grid-template-columns:repeat(3,1fr);row-gap:30px}.contact-box{padding:42px;gap:25px}}
 @media(max-width:700px){.wrap{width:calc(100% - 36px)}header{height:72px}.brand img{width:41px;height:41px}.toggle{display:block}.links{display:none;position:absolute;top:72px;left:0;right:0;background:white;padding:15px 22px 22px;box-shadow:0 14px 25px #102b4915;flex-direction:column;align-items:stretch;gap:0}.links.open{display:flex}.links a{padding:12px 0;border-bottom:1px solid var(--line);font-size:.95rem}.links .btn{margin-top:13px;text-align:center;border:0}.hero{min-height:620px}.hero:before{background-color:var(--navy);background-image:linear-gradient(90deg,#0a1f35f0,#0a1f35b8),url("/xinlai-shanghai-port%202.jpeg");background-position:center;background-size:cover;background-repeat:no-repeat}.hero .wrap{padding:75px 0}.hero p{font-size:1rem}.hero-note{margin-top:40px}.proof-grid{grid-template-columns:1fr;padding:10px 0}.proof-item,.proof-item:first-child{padding:13px 0;border-right:0;border-bottom:1px solid var(--line)}.proof-item:last-child{border:0}section{padding:82px 0}.head{margin-bottom:30px}.head p{font-size:.94rem}.grid{grid-template-columns:1fr;gap:12px}.card{padding:23px}.card .ico{margin-bottom:14px}.about-grid,.geo-grid{grid-template-columns:1fr;gap:28px}.about-photo{min-height:330px;order:2}.steps{grid-template-columns:1fr 1fr;gap:26px 15px}.num{font-size:1.8rem;margin-bottom:11px}.mapbox{min-height:320px;order:2}.contact-box{grid-template-columns:1fr;padding:32px 24px;gap:24px}.contact-action{justify-self:start}.contact-action small{text-align:left}.foot{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.map-route-dash,.map-node-ring,.map-status:before,.map-network.hot{animation:none}.map-visual{transition:none}}\n@media(max-width:390px){.wrap{width:calc(100% - 30px)}h1{font-size:2.4rem}.actions .btn{width:100%}.steps{grid-template-columns:1fr}}
+
+/* Full-width geography experience */
+#geography{padding:0;background:#091d30;color:#fff;isolation:isolate}
+#geography:before{inset:0;z-index:0;background:linear-gradient(90deg,#091d30 0%,#0c263d 29%,#0c263deF 39%,#0c263d99 53%,#0c263d00 74%),radial-gradient(ellipse at 82% 50%,#1d6b8a30,transparent 48%)}
+#geography .geo-grid{width:100%;max-width:none;margin:0;min-height:570px;grid-template-columns:minmax(360px,.78fr) minmax(0,1.22fr);gap:0;align-items:stretch}
+#geography .geo-copy{position:relative;z-index:4;display:flex;flex-direction:column;justify-content:center;padding:76px clamp(34px,6.5vw,104px);max-width:760px}
+#geography .eyebrow{color:#efbd62}
+#geography .eyebrow:before{background:#e5a12b}
+#geography h2{color:#fff;max-width:540px}
+#geography .geo-copy p{color:#c3d0da!important;line-height:1.9;max-width:530px}
+#geography .tags{display:flex;flex-wrap:wrap;gap:9px}
+#geography .tags span{border:1px solid #ffffff30;background:#ffffff0b;color:#e8f0f5;border-radius:30px;padding:7px 13px}
+#geography .mapbox{align-self:stretch;width:100%;min-height:570px;height:100%;border:0;border-radius:0;box-shadow:none;background:radial-gradient(ellipse at 58% 48%,#214d66 0%,#122f45 52%,#091d30 100%);transform:none}
+#geography .mapbox:before{background:radial-gradient(ellipse at 58% 48%,#e5a12b17,transparent 58%),linear-gradient(130deg,#ffffff06,transparent 42%,#42bde012)}
+#geography .mapbox:after{background:linear-gradient(180deg,#07182755,transparent 18%,transparent 78%,#0718278a),linear-gradient(90deg,#0c263d55,transparent 30%),radial-gradient(ellipse at center,transparent 54%,#06142170 100%)}
+#geography .map-canvas{transform:translate3d(var(--mx),var(--my),0) scale(1.13)}
+#geography .map-coordinates{left:28px;top:24px}
+#geography .map-legend{left:28px;bottom:24px}
+#geography .map-status{right:28px;top:24px}
+@media(max-width:900px){
+ #geography .geo-grid{grid-template-columns:1fr;gap:0;min-height:0}
+ #geography .geo-copy{max-width:none;padding:58px 7vw 28px}
+ #geography .mapbox{min-height:440px;height:440px;order:2}
+ #geography:before{background:linear-gradient(180deg,#091d30 0%,#0c263d 36%,#0c263d00 70%),radial-gradient(ellipse at 50% 80%,#1d6b8a30,transparent 55%)}
+ #geography .map-canvas{transform:translate3d(var(--mx),var(--my),0) scale(1.08)}
+}
+@media(max-width:700px){
+ #geography .geo-copy{padding:48px 24px 20px}
+ #geography .mapbox{min-height:350px;height:350px}
+ #geography .map-coordinates{left:17px;top:15px;font-size:.52rem}
+ #geography .map-legend{left:17px;bottom:16px;font-size:.5rem}
+ #geography .map-status{right:17px;top:15px;font-size:.5rem}
+ #geography .map-label{font-size:.52rem}
+ #geography .map-canvas{transform:translate3d(var(--mx),var(--my),0) scale(1.04)}
+}
+
 </style>
 </head>
 <body>
