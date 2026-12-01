@@ -160,7 +160,7 @@ const t=document.querySelector('.toggle'),n=document.querySelector('.links');t.a
  ];
  const routes=[[0,3,'#f5b64a'],[1,4,'#70d5e8'],[0,5,'#f5b64a'],[0,6,'#70d5e8'],[1,7,'#f5b64a'],[0,12,'#70d5e8'],[2,13,'#f5b64a'],[0,9,'#70d5e8'],[10,8,'#f5b64a']];
  const cis=new Set(['643','398','112','417','860','051','268','498','762','795','804']);
- let dpr=1,w=0,h=0,base=null,routeData=[],raf=0,start=performance.now(),disposed=false,mouse={x:0,y:0};
+ let dpr=1,w=0,h=0,base=null,geoFeatures=null,routeData=[],raf=0,start=performance.now(),disposed=false,mouse={x:0,y:0};
  const project=(lon,lat)=>({x:(lon-LON_MIN)/(LON_MAX-LON_MIN)*w,y:(LAT_MAX-lat)/(LAT_MAX-LAT_MIN)*h});
  function ringPath(c,ring){
   let active=false,prev=null;
@@ -246,16 +246,16 @@ const t=document.querySelector('.toggle'),n=document.querySelector('.links');t.a
  async function loadGeography(){
   try{
    await new Promise((ok,no)=>{if(window.topojson)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-   const response=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json',{cache:'force-cache'});
+   const response=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json',{cache:'force-cache'});
    if(!response.ok)throw Error('Geographic data unavailable');
    const world=await response.json(),features=topojson.feature(world,world.objects.countries).features;
-   paintMap(features);rebuildRoutes();if(reduced)render(performance.now());
+   geoFeatures=features;paintMap(geoFeatures);rebuildRoutes();if(reduced)render(performance.now());
   }catch(e){console.error('Geographic map unavailable',e);box.classList.add('map-fallback')}
  }
  function resize(){
   const rect=box.getBoundingClientRect();w=Math.max(320,rect.width);h=Math.max(320,rect.height);dpr=Math.min(window.devicePixelRatio||1,2.5);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);canvas.style.width='100%';canvas.style.height='100%';
-  if(base){/* rebuild the map at the new viewport dimensions */loadGeography()}
+  if(geoFeatures){paintMap(geoFeatures);rebuildRoutes()}
  }
  const observer=new ResizeObserver(resize);observer.observe(box);
  if(matchMedia('(hover:hover) and (pointer:fine)').matches){box.addEventListener('pointermove',e=>{const r=box.getBoundingClientRect();mouse.x=(e.clientX-r.left)/r.width-.5;mouse.y=(e.clientY-r.top)/r.height-.5});box.addEventListener('pointerleave',()=>{mouse.x=0;mouse.y=0})}
