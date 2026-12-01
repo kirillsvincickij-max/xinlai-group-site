@@ -101,7 +101,8 @@ const t=document.querySelector('.toggle'),n=document.querySelector('.links');t.a
  // city lights and pulse rings
  cities.forEach((city,i)=>{const p=project(city.lon,city.lat),pulse=(Math.sin(time*2.1+i*1.7)+1)/2;glowDot(p.x,p.y,city.r,city.c,.68+pulse*.3);ctx.save();ctx.strokeStyle=city.c;ctx.globalAlpha=.12+pulse*.23;ctx.lineWidth=1;ctx.beginPath();ctx.arc(p.x,p.y,city.r+4+pulse*5,0,Math.PI*2);ctx.stroke();ctx.restore()});
  // main hubs
- [0,3,5].forEach((idx,i)=>{const p=project(cities[idx].lon,cities[idx].lat),pulse=(Math.sin(time*2.5+i)+1)/2;ctx.save();ctx.strokeStyle=i===0?'#ffc766':'#72d9ed';ctx.globalAlpha=.48*(1-pulse*.65);ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(p.x,p.y,8+pulse*13,0,Math.PI*2);ctx.stroke();ctx.restore();glowDot(p.x,p.y,4.2,i===0?'#ffc766':'#9defff',1)});\n // Подписи стран и городов на русском языке
+ [0,3,5].forEach((idx,i)=>{const p=project(cities[idx].lon,cities[idx].lat),pulse=(Math.sin(time*2.5+i)+1)/2;ctx.save();ctx.strokeStyle=i===0?'#ffc766':'#72d9ed';ctx.globalAlpha=.48*(1-pulse*.65);ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(p.x,p.y,8+pulse*13,0,Math.PI*2);ctx.stroke();ctx.restore();glowDot(p.x,p.y,4.2,i===0?'#ffc766':'#9defff',1)});
+ // Подписи стран и городов на русском языке
  const countryLabels=[['РОССИЯ',95,61],['КИТАЙ',104,35],['КАЗАХСТАН',68,47],['МОНГОЛИЯ',104,47],['БЕЛАРУСЬ',28,54],['УЗБЕКИСТАН',64,41],['ИНДИЯ',79,23],['ИРАН',53,32],['ТУРЦИЯ',35,39],['ПОЛЬША',19,52]];
  ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 9px Inter,Arial,sans-serif';countryLabels.forEach(([label,lon,lat])=>{const p=project(lon,lat);ctx.shadowColor='#071827';ctx.shadowBlur=5;ctx.fillStyle='rgba(236,243,239,.76)';ctx.fillText(label,p.x,p.y)});ctx.restore();
  const cityLabelIds=[0,3,4,5,6,7,8,9,10,11,12,13,14];
