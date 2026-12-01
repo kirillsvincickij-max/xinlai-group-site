@@ -12,11 +12,8 @@
 /* XINLAI GROUP — precise flat Eurasia network map, Natural Earth 1:50m */
 #geography{position:relative;isolation:isolate;overflow:hidden;min-height:660px;padding:0;background:#081b2c;color:#fff}
 #geography:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#081b2c 0%,#0a2034f5 22%,#0a2034dc 36%,#0a20347d 51%,#0a203400 73%),linear-gradient(0deg,#07182788,transparent 24%,transparent 78%,#07182755 100%),radial-gradient(ellipse at 78% 50%,#d9983820,transparent 48%)}
-#geography .geo-map-stage{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 72% 48%,#244e62 0%,#123149 48%,#081b2c 100%)}
-#geography .geo-map-stage:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle at 72% 45%,#8bd9e51a 0 1px,transparent 2px),linear-gradient(115deg,transparent 0 35%,#8bd9e50b 35.1%,transparent 35.3% 62%,#8bd9e509 62.1%,transparent 62.3%),repeating-linear-gradient(0deg,transparent 0 47px,#9bc6d10b 48px),repeating-linear-gradient(90deg,transparent 0 47px,#9bc6d109 48px);background-size:48px 48px,100% 100%,100% 100%,100% 100%;opacity:.56;mix-blend-mode:screen}
-#geography .geo-map-stage:before{content:"";position:absolute;inset:5% 2%;z-index:0;pointer-events:none;border:1px solid #8cc6d00b;box-shadow:inset 0 0 90px #020b1340;transform:perspective(1400px) rotateY(-2deg) scale(1.02)}
-#geography .geo-map-svg{position:relative;z-index:0;display:block;width:100%;height:100%;min-height:660px;overflow:visible;transform:perspective(1800px) rotateY(-2.2deg) rotateX(.65deg) scale(1.025);transform-origin:66% 50%}
-.geo-map-svg .country-layer{filter:drop-shadow(0 8px 10px #020b1380) drop-shadow(0 1px 2px #071827b0)}
+#geography .geo-map-stage{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 72% 48%,#1d465b 0%,#102d42 54%,#081b2c 100%)}
+#geography .geo-map-svg{display:block;width:100%;height:100%;min-height:660px;overflow:visible}
 #geography .geo-grid{position:relative;z-index:2;width:min(1240px,calc(100% - 64px));min-height:660px;margin:auto;display:flex;align-items:center;pointer-events:none}
 #geography .geo-copy{width:min(490px,43%);padding:76px 0;pointer-events:auto}
 #geography .eyebrow{color:#f0bd62}
@@ -41,7 +38,7 @@
 .geo-map-svg .country-label.small{font-size:8px;letter-spacing:.12em}
 .geo-map-svg .china-label{fill:#ffd28a;font-size:15px;letter-spacing:.25em;opacity:.98}
 .geo-map-svg .route-group{fill:none;pointer-events:none}
-.geo-map-svg .route-glow{stroke:#f3b653;stroke-width:15;stroke-opacity:.25;filter:url(#routeGlow)}
+.geo-map-svg .route-glow{stroke:#f3b653;stroke-width:10;stroke-opacity:.2;filter:url(#routeGlow)}
 .geo-map-svg .route-line{stroke:#f3b653;stroke-width:1.9;stroke-linecap:round;stroke-opacity:.9;vector-effect:non-scaling-stroke}
 .geo-map-svg .route-dash{stroke:#fff1ce;stroke-width:.7;stroke-opacity:.75;stroke-dasharray:3 10;stroke-linecap:round;animation:geoRouteFlow 16s linear infinite;vector-effect:non-scaling-stroke}
 .geo-map-svg .route-group.cyan .route-glow{stroke:#66d0e6;stroke-opacity:.17}
@@ -49,7 +46,7 @@
 .geo-map-svg .route-group.cyan .route-dash{stroke:#d9faff;animation-duration:19s}
 .geo-map-svg .route-particle{fill:#fff4d8;filter:url(#hubGlow)}
 .geo-map-svg .route-particle.secondary{fill:#6fe0f0}
-.geo-map-svg .city-halo{fill:#eeb453;opacity:.2;filter:url(#hubGlow)}
+.geo-map-svg .city-halo{fill:#eeb453;opacity:.1;filter:url(#hubGlow)}
 .geo-map-svg .city-pulse{fill:none;stroke:#f4bd63;stroke-width:1.1;opacity:.65;transform-box:fill-box;transform-origin:center;animation:geoHubPulse 3.4s ease-out infinite}
 .geo-map-svg .city.cyan .city-pulse{stroke:#73d8e9}
 .geo-map-svg .city-core{fill:#fff8e6;stroke:#efb54f;stroke-width:1.5;filter:url(#hubGlow)}
@@ -64,7 +61,7 @@
  #geography .geo-grid{width:calc(100% - 48px);min-height:760px;align-items:flex-start}
  #geography .geo-copy{width:min(560px,85%);padding:58px 0 0}
  #geography .geo-map-stage{inset:170px 0 0}
- #geography .geo-map-svg{min-height:590px;transform:none}
+ #geography .geo-map-svg{min-height:590px}
  #geography:before{background:linear-gradient(180deg,#081b2c 0%,#0a2034 24%,#0a2034a8 42%,#0a203400 68%),linear-gradient(0deg,#07182788,transparent 28%)}
 }
 @media(max-width:700px){
@@ -72,7 +69,7 @@
  #geography .geo-grid{width:calc(100% - 36px);min-height:720px}
  #geography .geo-copy{width:100%;padding:48px 0 0}
  #geography .geo-map-stage{inset:225px -22% -10px -22%}
- #geography .geo-map-svg{min-height:510px;width:144%;margin-left:-22%;transform:none}
+ #geography .geo-map-svg{min-height:510px;width:144%;margin-left:-22%}
  #geography .geo-copy p{max-width:390px}
  #geography .tags{gap:7px}
  #geography .tags span{font-size:.76rem;padding:6px 10px}
@@ -114,7 +111,7 @@
 <defs>
  <linearGradient id="landBase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b8290" stop-opacity=".28"/><stop offset="1" stop-color="#24465c" stop-opacity=".18"/></linearGradient>
  <linearGradient id="chinaBase" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffd17c" stop-opacity=".55"/><stop offset="1" stop-color="#b66d24" stop-opacity=".32"/></linearGradient>
- <filter id="countryGlow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="shadowBlur"/><feOffset in="shadowBlur" dx="0" dy="5" result="shadowOffset"/><feFlood flood-color="#020a12" flood-opacity=".62" result="shadowColor"/><feComposite in="shadowColor" in2="shadowOffset" operator="in" result="shadow"/><feGaussianBlur in="SourceGraphic" stdDeviation="2.6" result="softHalo"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="softHalo"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="countryGlow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <filter id="routeGlow" x="-35%" y="-80%" width="170%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
  <filter id="hubGlow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <pattern id="mapGrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#9bc6d1" stroke-opacity=".065" stroke-width="1"/></pattern>
