@@ -144,6 +144,31 @@
   fill:#d6b77f !important;
   opacity:.78 !important;
 }
+
+/* Subtle scroll transitions and reveal motion */
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+[data-scroll-reveal]{
+  opacity:0;
+  transform:translate3d(0,18px,0);
+  transition:opacity .68s ease,transform .68s cubic-bezier(.2,.65,.25,1);
+  transition-delay:var(--reveal-delay,0ms);
+  will-change:opacity,transform;
+}
+[data-scroll-reveal="image"]{transform:translate3d(0,10px,0) scale(.985)}
+[data-scroll-reveal].is-visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
+@media(prefers-reduced-motion:reduce){
+  [data-scroll-reveal],[data-scroll-reveal="image"]{
+    opacity:1;transform:none;transition:none;will-change:auto
+  }
+}
+/* Keep reveal motion lightweight on touch devices */
+@media(max-width:900px){
+  [data-scroll-reveal]{transform:translate3d(0,12px,0)}
+  [data-scroll-reveal="image"]{transform:translate3d(0,6px,0) scale(.995)}
+}
 </style>
 </head>
 <body>
@@ -331,6 +356,66 @@
 </section>
 <section class="contact" id="contacts"><div class="wrap"><div class="contact-box"><div><span class="eyebrow">Начнём сотрудничество</span><h2>Расскажите, что вы хотите найти в Китае</h2><p>Отправьте краткое описание товара или задачи. Обсудим возможные варианты работы и следующие шаги.</p></div><div class="contact-action"><a class="btn" href="https://t.me/caizhu666" target="_blank" rel="noopener">Написать в Telegram&nbsp; →</a><small>@caizhu666 · Предпочтительный способ связи</small></div></div></div></section>
 </main>
+/* Lightweight one-time scroll reveal; native browser scrolling remains untouched */
+(()=>{
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const groups=[
+    ['.hero .eyebrow','.hero h1','.hero p','.hero .hero-actions','.hero .hero-meta'],
+    ['.head','.services .card','#about h2','#about p','#about img','.step','#geography .geo-copy > *','#geography .geo-map-stage','.contact-box > *']
+  ];
+  const selectors=[...new Set(groups.flat())];
+  const targets=new Set();
+  selectors.forEach(selector=>document.querySelectorAll(selector).forEach(el=>{
+    if(el.closest('header,footer'))return;
+    if(el.matches('.hero .hero-actions *,.hero .hero-meta *'))return;
+    targets.add(el);
+  }));
+  document.querySelectorAll('section img,.services .card img,#geography .geo-map-stage').forEach(el=>{
+    if(!el.closest('header,footer'))targets.add(el);
+  });
+  const ordered=[...targets];
+  const parentCounts=new Map();
+  ordered.forEach(el=>{
+    const parent=el.parentElement;
+    const index=parentCounts.get(parent)||0;
+    parentCounts.set(parent,index+1);
+    el.dataset.scrollReveal=el.matches('img,#geography .geo-map-stage')?'image':'';
+    el.style.setProperty('--reveal-delay',Math.min(index,5)*90+'ms');
+  });
+  if(reduce||!('IntersectionObserver'in window)){
+    ordered.forEach(el=>el.classList.add('is-visible'));
+  }else{
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+    ordered.forEach(el=>observer.observe(el));
+  }
+  /* Very restrained geography parallax on pointer/large screens only. */
+  const map=document.querySelector('#geography .geo-map-stage');
+  if(map&&!reduce&&window.matchMedia('(min-width: 901px) and (hover: hover)').matches){
+    let ticking=false;
+    const update=()=>{
+      const rect=map.getBoundingClientRect();
+      const vh=window.innerHeight||1;
+      const progress=(rect.top+rect.height/2-vh/2)/vh;
+      map.style.setProperty('--geo-parallax-y',(Math.max(-1,Math.min(1,progress))*-12)+'px');
+      map.style.transform='translate3d(0,var(--geo-parallax-y,0px),0)';
+      ticking=false;
+    };
+    const onScroll=()=>{
+      if(!ticking){window.requestAnimationFrame(update);ticking=true;}
+    };
+    window.addEventListener('scroll',onScroll,{passive:true});
+    window.addEventListener('resize',onScroll,{passive:true});
+    update();
+  }
+})();
+
 <footer><div class="wrap foot"><a class="foot-brand" href="#top"><img src="assets/xinlai-logo.svg" alt=""><b>XINLAI GROUP</b></a><span>International Sourcing &amp; Trade</span><div class="foot-links"><a href="#services">Услуги</a><a href="#about">О компании</a><a href="#contacts">Контакты</a><a href="https://t.me/caizhu666" target="_blank" rel="noopener">Telegram</a></div><span>© <span id="year"></span> XINLAI GROUP</span></div></footer>
 <script>
 const t=document.querySelector('.toggle'),n=document.querySelector('.links');
