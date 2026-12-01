@@ -244,13 +244,68 @@ const t=document.querySelector('.toggle'),n=document.querySelector('.links');t.a
   if(!reduced)raf=requestAnimationFrame(render);
  }
  async function loadGeography(){
+  const loadScript=url=>new Promise((ok,no)=>{
+   if(window.topojson)return ok();
+   const script=document.createElement('script');script.src=url;script.async=true;
+   script.onload=()=>window.topojson?ok():no(Error('TopoJSON library did not initialize'));
+   script.onerror=()=>no(Error('Could not load '+url));document.head.appendChild(script);
+  });
+  const scriptSources=[
+   'https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js',
+   'https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js'
+  ];
+  const dataSources=[
+   'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json',
+   'https://unpkg.com/world-atlas@2/countries-50m.json',
+   'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'
+  ];
   try{
-   await new Promise((ok,no)=>{if(window.topojson)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
-   const response=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json',{cache:'force-cache'});
-   if(!response.ok)throw Error('Geographic data unavailable');
-   const world=await response.json(),features=topojson.feature(world,world.objects.countries).features;
-   geoFeatures=features;paintMap(geoFeatures);rebuildRoutes();if(reduced)render(performance.now());
-  }catch(e){console.error('Geographic map unavailable',e);box.classList.add('map-fallback')}
+   if(!window.topojson){
+    let loaded=false,lastError;
+    for(const url of scriptSources){try{await loadScript(url);loaded=true;break}catch(e){lastError=e}}
+    if(!loaded)throw lastError||Error('TopoJSON unavailable');
+   }
+   let world=null,lastError;
+   for(const url of dataSources){
+    try{const response=await fetch(url,{mode:'cors',cache:'force-cache'});if(!response.ok)throw Error('HTTP '+response.status);world=await response.json();if(world&&world.objects&&world.objects.countries)break;world=null}catch(e){lastError=e}
+   }
+   if(!world)throw lastError||Error('Geographic data unavailable');
+   const features=window.topojson.feature(world,world.objects.countries).features;
+   if(!features||!features.length)throw Error('Empty geographic dataset');
+   geoFeatures=features;box.classList.remove('map-fallback');paintMap(geoFeatures);rebuildRoutes();
+   if(reduced)render(performance.now());
+  }catch(e){
+   console.error('Geographic map sources unavailable; drawing offline fallback',e);
+   box.classList.add('map-fallback');
+   drawOfflineFallback();
+   rebuildRoutes();
+   if(reduced)render(performance.now());
+  }
+ }
+ function drawOfflineFallback(){
+  // Simplified 2D Eurasian silhouette and regional dividers keep the map visible
+  // even when external geographic data providers cannot be reached.
+  base=document.createElement('canvas');base.width=Math.round(w*dpr);base.height=Math.round(h*dpr);
+  const c=base.getContext('2d');c.scale(dpr,dpr);
+  const path=(points)=>{c.beginPath();points.forEach(([lon,lat],i)=>{const p=project(lon,lat);i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)});c.closePath()};
+  const land=[[26,69],[35,70],[45,67],[53,69],[62,66],[72,69],[83,67],[93,71],[105,69],[116,65],[128,61],[139,56],[145,49],[139,43],[132,39],[126,34],[121,27],[113,21],[105,18],[98,22],[91,21],[85,26],[78,25],[73,30],[68,27],[62,31],[56,28],[50,32],[45,37],[39,39],[35,45],[29,48],[25,55],[26,69]];
+  c.save();c.fillStyle='rgba(57,105,119,.30)';c.shadowColor='rgba(81,185,205,.22)';c.shadowBlur=22;path(land);c.fill();c.restore();
+  c.save();c.strokeStyle='rgba(160,199,207,.58)';c.lineWidth=1;
+  const borders=[
+   [[28,60],[40,58],[48,55],[55,52],[60,50]],[[48,55],[52,48],[57,45],[63,42],[68,40]],
+   [[60,50],[67,50],[73,48],[78,45],[84,43]],[[68,40],[74,39],[80,40],[86,42],[91,44]],
+   [[84,43],[90,47],[96,49],[103,49],[110,48]],[[91,44],[96,39],[101,35],[106,31],[112,27]],
+   [[106,31],[112,32],[118,34],[122,39]],[[73,48],[78,53],[86,56],[94,57],[103,56]],
+   [[103,56],[111,58],[120,56],[130,53]]
+  ];
+  borders.forEach(line=>{c.beginPath();line.forEach(([lon,lat],i)=>{const p=project(lon,lat);i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y)});c.stroke()});
+  c.restore();
+  c.save();c.strokeStyle='rgba(255,185,82,.96)';c.lineWidth=2;c.shadowColor='#efa63e';c.shadowBlur=12;
+  path([[73,53],[80,50],[87,48],[93,45],[98,40],[105,36],[111,30],[119,25],[123,24],[124,30],[121,36],[118,40],[113,42],[108,41],[103,38],[98,37],[93,39],[88,42],[83,44],[78,45],[73,43],[73,53]]);c.stroke();c.restore();
+  c.save();c.strokeStyle='rgba(110,207,228,.13)';c.lineWidth=.6;
+  for(let lon=20;lon<=150;lon+=10){const p=project(lon,8);c.beginPath();c.moveTo(p.x,0);c.lineTo(p.x,h);c.stroke()}
+  for(let lat=10;lat<=70;lat+=10){const p=project(12,lat);c.beginPath();c.moveTo(0,p.y);c.lineTo(w,p.y);c.stroke()}
+  c.restore();
  }
  function resize(){
   const rect=box.getBoundingClientRect();w=Math.max(320,rect.width);h=Math.max(320,rect.height);dpr=Math.min(window.devicePixelRatio||1,2.5);
