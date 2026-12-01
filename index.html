@@ -220,10 +220,10 @@
  <filter id="countryGlow" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <filter id="routeGlow" x="-35%" y="-80%" width="170%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
  <filter id="hubGlow" x="-180%" y="-180%" width="460%" height="460%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <pattern id="mapGrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#9bc6d1" stroke-opacity=".065" stroke-width="1"/></pattern>
+ 
  <clipPath id="mapClip"><rect x="0" y="0" width="1200" height="700"/></clipPath>
 </defs>
-<rect width="1200" height="700" fill="url(#mapGrid)" opacity=".8"/>
+
 <g clip-path="url(#mapClip)">
  <g class="country-layer"><path class="country" data-country="AFG" d="M474.1,516.3L484.4,517.1L487.5,519.0L494.9,516.4L498.3,517.9L499.9,515.0L506.0,514.8L506.2,512.6L512.0,509.0L515.3,510.0L515.5,512.6L518.1,512.7L516.8,517.8L518.8,520.6L527.5,518.4L533.8,515.6L536.7,515.9L536.1,517.1L542.2,515.9L546.9,517.1L542.4,517.6L543.8,518.5L539.5,519.8L523.9,520.4L515.1,524.3L518.0,528.0L518.4,530.3L512.7,534.5L513.9,535.5L513.5,537.5L503.4,537.8L506.8,541.7L500.0,543.9L497.8,547.5L498.1,550.6L494.5,552.4L488.4,551.4L483.3,553.2L484.7,554.2L482.2,554.9L476.8,554.7L472.6,557.5L471.6,563.1L453.0,566.0L438.9,565.9L424.7,563.2L433.1,556.8L431.8,554.0L424.5,553.3L424.6,548.7L422.3,543.7L425.4,540.9L421.8,540.1L421.6,537.2L423.0,535.9L425.1,535.8L423.7,534.5L426.8,532.4L428.4,527.5L434.6,528.7L437.5,530.4L440.8,529.9L444.0,528.6L444.6,526.1L452.3,525.0L456.6,522.9L459.3,517.8L465.7,517.0L467.5,514.9L474.1,516.3Z"/>
 <path class="country" data-country="ALA" d="M69.5,329.9L71.8,330.8L69.8,332.6L67.3,332.5L66.8,330.8L68.3,331.3L68.0,329.5L69.5,329.9Z"/>
@@ -381,7 +381,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const mapSvg=document.querySelector('#geography .geo-map-svg');
   const syncMapScale=()=>{
     if(mapSvg) mapSvg.setAttribute('preserveAspectRatio',
-      window.matchMedia('(max-width: 900px)').matches?'xMidYMid slice':'xMidYMid slice');
+      window.matchMedia('(max-width: 900px)').matches?'xMidYMid meet':'xMidYMid slice');
   };
   syncMapScale();
   window.addEventListener('resize',syncMapScale,{passive:true});
