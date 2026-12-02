@@ -15,17 +15,19 @@
 #geography .geo-map-stage{position:absolute;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 72% 48%,#1d465b 0%,#102d42 54%,#081b2c 100%)}
 #geography .geo-map-svg{display:block;width:100%;height:100%;min-height:660px;overflow:visible}
 
-/* Seamless map blend: fade the map into the section background on the left, top and bottom. */
-#geography .geo-map-stage{background:transparent}
-#geography .geo-map-svg{
+/* Seamless map blend: mask the complete map layer for consistent Safari/iPad rendering. */
+#geography .geo-map-stage{
+  background:transparent;
   -webkit-mask-image:
-    linear-gradient(90deg,transparent 0%,rgba(0,0,0,.10) 17%,rgba(0,0,0,.42) 33%,rgba(0,0,0,.86) 51%,#000 66%),
-    linear-gradient(180deg,transparent 0%,#000 17%,#000 83%,transparent 100%);
+    linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 13%,rgba(0,0,0,.38) 31%,rgba(0,0,0,.82) 52%,#000 68%),
+    linear-gradient(180deg,transparent 0%,#000 19%,#000 81%,transparent 100%);
   -webkit-mask-composite:source-in;
   mask-image:
-    linear-gradient(90deg,transparent 0%,rgba(0,0,0,.10) 17%,rgba(0,0,0,.42) 33%,rgba(0,0,0,.86) 51%,#000 66%),
-    linear-gradient(180deg,transparent 0%,#000 17%,#000 83%,transparent 100%);
+    linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 13%,rgba(0,0,0,.38) 31%,rgba(0,0,0,.82) 52%,#000 68%),
+    linear-gradient(180deg,transparent 0%,#000 19%,#000 81%,transparent 100%);
   mask-composite:intersect;
+  mask-repeat:no-repeat;
+  -webkit-mask-repeat:no-repeat;
 }
 
 #geography .geo-grid{position:relative;z-index:2;width:min(1240px,calc(100% - 64px));min-height:660px;margin:auto;display:flex;align-items:center;pointer-events:none}
