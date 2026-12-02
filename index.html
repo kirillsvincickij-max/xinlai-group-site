@@ -207,6 +207,92 @@
   }
   #geography .geo-map-stage{translate:none}
 }
+
+/* Responsive geography layout: keep copy and panoramic map together on tablet and mobile. */
+@media(max-width:900px){
+  #geography{
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+    padding:0 0 24px;
+    overflow:hidden;
+  }
+  #geography .geo-grid{
+    order:1;
+    display:block;
+    width:calc(100% - 48px);
+    min-height:0;
+    margin:0 auto;
+    padding:42px 0 0;
+  }
+  #geography .geo-copy{
+    width:100%;
+    max-width:640px;
+    padding:0;
+  }
+  #geography .geo-map-stage{
+    order:2;
+    position:relative;
+    inset:auto;
+    flex:none;
+    width:100%;
+    height:clamp(320px,48vw,410px);
+    margin:8px 0 0;
+    overflow:hidden;
+    background:transparent;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 17%,#000 88%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 17%,#000 88%,transparent 100%);
+  }
+  #geography .geo-map-svg{
+    display:block;
+    width:100%;
+    height:100%;
+    min-height:0;
+    margin:0;
+  }
+  #geography:before{
+    top:0;
+    background:linear-gradient(180deg,#102B49 0%,#0d263f 42%,#081b2c 100%);
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+}
+@media(max-width:700px){
+  #geography{padding-bottom:16px}
+  #geography .geo-grid{
+    width:calc(100% - 36px);
+    padding-top:34px;
+  }
+  #geography .geo-copy{max-width:none}
+  #geography h2{
+    max-width:100%;
+    font-size:clamp(2rem,8vw,2.65rem);
+    line-height:1.12;
+    margin-bottom:16px;
+  }
+  #geography .geo-copy p{
+    max-width:100%;
+    font-size:.94rem;
+    line-height:1.7;
+    margin:0;
+  }
+  #geography .tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:18px;
+  }
+  #geography .tags span{
+    font-size:.82rem;
+    padding:7px 11px;
+  }
+  #geography .geo-map-stage{
+    height:clamp(290px,82vw,360px);
+    margin-top:14px;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 90%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 90%,transparent 100%);
+  }
+}
 </style>
 </head>
 <body>
@@ -405,7 +491,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
   const mapSvg=document.querySelector('#geography .geo-map-svg');
   const syncMapScale=()=>{
     if(mapSvg) mapSvg.setAttribute('preserveAspectRatio',
-      window.matchMedia('(max-width: 900px)').matches?'xMidYMid meet':'xMidYMid slice');
+      window.matchMedia('(max-width: 900px)').matches?'xMidYMid slice':'xMidYMid slice');
   };
   syncMapScale();
   window.addEventListener('resize',syncMapScale,{passive:true});
