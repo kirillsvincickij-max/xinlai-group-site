@@ -55,15 +55,27 @@
     .section-heading .eyebrow{justify-content:center}
     h2{margin:14px 0 14px;color:var(--navy);font-size:clamp(30px,3.3vw,44px);line-height:1.16;font-weight:800;text-wrap:balance}
     .section-heading p{margin:0;color:var(--muted);font-size:16px}
-    .service-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
-    .service-card{min-height:245px;padding:27px 24px 24px;border:1px solid var(--line);border-radius:7px;background:#fff;transition:transform .22s,border-color .22s,box-shadow .22s}
-    .service-card:hover{transform:translateY(-5px);border-color:#D7B477;box-shadow:0 16px 35px rgba(20,43,70,.08)}
-    .icon-box{display:grid;place-items:center;width:48px;height:48px;margin-bottom:26px;border-radius:6px;background:#FBF4E8;color:#B77B24}
-    .icon-box svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-    .service-card h3{margin:0 0 9px;color:var(--navy);font-size:18px;line-height:1.3;letter-spacing:-.025em}
-    .service-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
-    .card-link{display:inline-flex;align-items:center;gap:7px;margin-top:18px;color:var(--navy);font-size:12px;font-weight:700}
-    .card-link span{color:var(--gold);font-size:17px}
+    .service-carousel{position:relative}
+    .service-track{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:5px 2px 22px}
+    .service-track::-webkit-scrollbar{display:none}
+    .service-card{position:relative;isolation:isolate;display:flex;flex:0 0 calc((100% - 18px)/2);min-height:310px;flex-direction:column;align-items:flex-start;overflow:hidden;padding:30px 30px 27px;border:1px solid #E1E7EC;border-radius:9px;background:linear-gradient(145deg,#fff 0%,#fff 66%,#F8F3E9 100%);scroll-snap-align:start;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .service-card:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-70px;top:-85px;border:1px solid rgba(217,154,54,.18);border-radius:50%;box-shadow:0 0 0 18px rgba(217,154,54,.035),0 0 0 38px rgba(217,154,54,.025)}
+    .service-card:hover{transform:translateY(-4px);border-color:#D7B477;box-shadow:0 18px 38px rgba(20,43,70,.09)}
+    .service-card-top{display:flex;width:100%;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .service-number{color:#C5CDD5;font:800 13px Manrope,Arial,sans-serif;letter-spacing:.12em}
+    .icon-box{display:grid;place-items:center;width:54px;height:54px;border-radius:8px;background:#FBF2E3;color:#B77B24;box-shadow:inset 0 0 0 1px rgba(217,154,54,.12)}
+    .icon-box svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .service-card h3{max-width:390px;margin:0 0 10px;color:var(--navy);font-size:clamp(20px,2vw,25px);line-height:1.25;letter-spacing:-.035em}
+    .service-card p{max-width:430px;margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+    .card-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:24px;color:var(--navy);font-size:13px;font-weight:700}
+    .card-link span{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#F8EBD5;color:#A66D19;font-size:16px;transition:transform .2s}
+    .service-card:hover .card-link span{transform:translate(2px,-2px)}
+    .carousel-controls{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:8px}
+    .carousel-hint{color:#7B8996;font-size:12px}
+    .carousel-buttons{display:flex;gap:9px}
+    .carousel-button{display:grid;place-items:center;width:43px;height:43px;border:1px solid #DCE3E9;border-radius:50%;background:#fff;color:var(--navy);font-size:20px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+    .carousel-button:hover{border-color:var(--navy);background:var(--navy);color:#fff}
+    .carousel-button:focus-visible{outline:3px solid rgba(217,154,54,.45);outline-offset:3px}
     .partner-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:76px}
     .partner-photo{height:440px;border-radius:7px;overflow:hidden;background:#d9e1e7}
     .partner-photo img{width:100%;height:100%;object-fit:cover}
@@ -115,9 +127,9 @@
     .footer-brand{color:#fff;font-weight:800;letter-spacing:.1em}
     .footer-links{display:flex;gap:20px;flex-wrap:wrap}
     .footer-links a:hover{color:#fff}
-    @media(max-width:1000px){.main-nav{gap:14px}.hero-grid{gap:35px}.service-grid{grid-template-columns:repeat(2,1fr)}.steps-wrap{gap:40px}.geo-grid{gap:30px}.faq-layout{gap:45px}}
-    @media(max-width:760px){.container{width:min(100% - 36px,var(--container))}.header-inner{height:72px}.main-nav{display:none}.brand img{width:46px;height:42px}.brand{font-size:14px}.brand small{font-size:8px}.header-contact{padding:10px 12px;font-size:11px}.hero{padding:42px 0 56px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-copy{font-size:16px}.hero-photo{min-height:330px;max-height:430px}.section{padding:68px 0}.section-heading{margin-bottom:30px}.service-grid{gap:12px}.service-card{min-height:225px;padding:21px 17px}.icon-box{margin-bottom:19px}.partner-grid{grid-template-columns:1fr;gap:28px}.partner-photo{height:330px;order:2}.partner-copy{order:1}.steps-wrap{grid-template-columns:1fr;gap:25px}.steps{gap:0 20px}.step{padding-left:48px;min-height:145px}.geo-grid{grid-template-columns:1fr;gap:28px}.map-panel{min-height:280px}.faq-layout{grid-template-columns:1fr;gap:22px}.faq-intro p{max-width:560px}.cta-section{padding-bottom:60px}.cta-panel{align-items:flex-start;flex-direction:column;padding:34px 26px}.footer-inner{align-items:flex-start;flex-direction:column}}
-    @media(max-width:420px){.container{width:calc(100% - 30px)}h1{font-size:39px}.service-grid{grid-template-columns:1fr}.service-card{min-height:0}.service-card p{max-width:290px}.steps{grid-template-columns:1fr}.step,.step:nth-child(n+3){min-height:0;padding:0 0 24px 50px;margin-bottom:24px}.step:nth-child(n+3):before{top:0}.map-panel{min-height:235px}.country-list{gap:7px}.country-list span{font-size:10px}}
+    @media(max-width:1000px){.main-nav{gap:14px}.hero-grid{gap:35px}.service-card{flex-basis:calc((100% - 18px)/2)}.steps-wrap{gap:40px}.geo-grid{gap:30px}.faq-layout{gap:45px}}
+    @media(max-width:760px){.container{width:min(100% - 36px,var(--container))}.header-inner{height:72px}.main-nav{display:none}.brand img{width:46px;height:42px}.brand{font-size:14px}.brand small{font-size:8px}.header-contact{padding:10px 12px;font-size:11px}.hero{padding:42px 0 56px}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-copy{font-size:16px}.hero-photo{min-height:330px;max-height:430px}.section{padding:68px 0}.section-heading{margin-bottom:30px}.service-track{gap:12px}.service-card{flex-basis:100%;min-height:285px;padding:24px 22px}.icon-box{margin-bottom:19px}.partner-grid{grid-template-columns:1fr;gap:28px}.partner-photo{height:330px;order:2}.partner-copy{order:1}.steps-wrap{grid-template-columns:1fr;gap:25px}.steps{gap:0 20px}.step{padding-left:48px;min-height:145px}.geo-grid{grid-template-columns:1fr;gap:28px}.map-panel{min-height:280px}.faq-layout{grid-template-columns:1fr;gap:22px}.faq-intro p{max-width:560px}.cta-section{padding-bottom:60px}.cta-panel{align-items:flex-start;flex-direction:column;padding:34px 26px}.footer-inner{align-items:flex-start;flex-direction:column}}
+    @media(max-width:420px){.container{width:calc(100% - 30px)}h1{font-size:39px}.service-card{min-height:270px}.service-card p{max-width:290px}.steps{grid-template-columns:1fr}.step,.step:nth-child(n+3){min-height:0;padding:0 0 24px 50px;margin-bottom:24px}.step:nth-child(n+3):before{top:0}.map-panel{min-height:235px}.country-list{gap:7px}.country-list span{font-size:10px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
@@ -163,31 +175,40 @@
           <h2>Все основные этапы закупки в одном месте</h2>
           <p>Сопровождаем процесс от первого запроса до организации доставки согласованного заказа.</p>
         </div>
-        <div class="service-grid">
-          <a class="service-card" href="/supplier-search/">
-            <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span>
-            <h3>Поиск поставщика</h3>
-            <p>Подбор производителей и поставщиков с учётом характеристик товара и требований клиента.</p>
-            <span class="card-link">Подробнее <span>↗</span></span>
-          </a>
-          <a class="service-card" href="#stages">
-            <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v6h5M10 14h6M10 17h6"/></svg></span>
-            <h3>Согласование условий</h3>
-            <p>Уточнение характеристик, комплектации, стоимости и основных условий заказа.</p>
-            <span class="card-link">Этапы работы <span>↗</span></span>
-          </a>
-          <a class="service-card" href="/quality-control/">
-            <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg></span>
-            <h3>Выкуп и проверка</h3>
-            <p>Организация покупки и личная проверка продукции в Китае перед отправкой.</p>
-            <span class="card-link">Контроль качества <span>↗</span></span>
-          </a>
-          <a class="service-card" href="/china-shipping/">
-            <span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h12v11H3zM15 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="2"/><circle cx="18.5" cy="19" r="2"/></svg></span>
-            <h3>Организация доставки</h3>
-            <p>Координация перевозки до согласованного пункта назначения.</p>
-            <span class="card-link">Подробнее о доставке <span>↗</span></span>
-          </a>
+        <div class="service-carousel">
+          <div class="service-track" id="serviceTrack" aria-label="Основные этапы закупки">
+            <a class="service-card" href="/supplier-search/">
+              <span class="service-card-top"><span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span><span class="service-number">01 / 04</span></span>
+              <h3>Поиск поставщика</h3>
+              <p>Подбираем производителей и поставщиков в Китае с учётом характеристик товара, объёма заказа и требований клиента.</p>
+              <span class="card-link">Подробнее <span>↗</span></span>
+            </a>
+            <a class="service-card" href="#stages">
+              <span class="service-card-top"><span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v6h5M10 14h6M10 17h6"/></svg></span><span class="service-number">02 / 04</span></span>
+              <h3>Согласование условий</h3>
+              <p>Уточняем характеристики, комплектацию, стоимость, сроки производства и другие важные условия заказа.</p>
+              <span class="card-link">Этапы работы <span>↗</span></span>
+            </a>
+            <a class="service-card" href="/quality-control/">
+              <span class="service-card-top"><span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg></span><span class="service-number">03 / 04</span></span>
+              <h3>Выкуп и проверка</h3>
+              <p>Организуем выкуп и проверяем продукцию в Китае перед отправкой, сверяя её с согласованными требованиями.</p>
+              <span class="card-link">Контроль качества <span>↗</span></span>
+            </a>
+            <a class="service-card" href="/china-shipping/">
+              <span class="service-card-top"><span class="icon-box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h12v11H3zM15 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="2"/><circle cx="18.5" cy="19" r="2"/></svg></span><span class="service-number">04 / 04</span></span>
+              <h3>Организация доставки</h3>
+              <p>Координируем перевозку и взаимодействие по отправке груза до согласованного пункта назначения.</p>
+              <span class="card-link">Подробнее о доставке <span>↗</span></span>
+            </a>
+          </div>
+          <div class="carousel-controls">
+            <span class="carousel-hint">Листайте, чтобы увидеть все этапы закупки</span>
+            <div class="carousel-buttons">
+              <button class="carousel-button" type="button" id="servicePrev" aria-label="Предыдущие этапы">←</button>
+              <button class="carousel-button" type="button" id="serviceNext" aria-label="Следующие этапы">→</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -297,5 +318,30 @@
       <span>International Sourcing &amp; Trade</span>
     </div>
   </footer>
-</body>
+  <script>
+    (() => {
+      const track = document.getElementById('serviceTrack');
+      const prev = document.getElementById('servicePrev');
+      const next = document.getElementById('serviceNext');
+      if (!track || !prev || !next) return;
+      const stepSize = () => {
+        const card = track.querySelector('.service-card');
+        if (!card) return track.clientWidth;
+        return card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || 0);
+      };
+      const updateButtons = () => {
+        const end = track.scrollWidth - track.clientWidth - 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= end;
+        prev.style.opacity = prev.disabled ? '.4' : '1';
+        next.style.opacity = next.disabled ? '.4' : '1';
+      };
+      prev.addEventListener('click', () => track.scrollBy({left: -stepSize(), behavior: 'smooth'}));
+      next.addEventListener('click', () => track.scrollBy({left: stepSize(), behavior: 'smooth'}));
+      track.addEventListener('scroll', updateButtons, {passive: true});
+      window.addEventListener('resize', updateButtons);
+      updateButtons();
+    })();
+  </script>
+  </body>
 </html>
