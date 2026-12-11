@@ -145,16 +145,27 @@
     @media(max-width:760px){.hero-photo img,.service-image,.partner-photo img{filter:blur(.9px) saturate(.88) contrast(.94)}}
  
 
-    /* Minimal edge arrows for supplier comparison carousel */
-    .supplier-price-terms{position:relative}
-    .comparison-arrows{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:space-between;z-index:3}
-    .comparison-arrow{pointer-events:auto;width:42px;height:58px;display:grid;place-items:center;padding:0;border:0;background:rgba(255,255,255,.82);color:var(--navy);font:300 42px/1 Inter,Arial,sans-serif;cursor:pointer;transition:color .2s,background .2s,opacity .2s}
-    .comparison-arrow-prev{transform:translateX(-50%)}
-    .comparison-arrow-next{transform:translateX(50%)}
-    .comparison-arrow:hover{color:#A66D19;background:#fff}
+    /* Slim transparent corner arrows, positioned outside comparison cards */
+    .supplier-price-terms{position:relative;margin-inline:28px}
+    .comparison-arrows{position:absolute;inset:0;pointer-events:none;z-index:3}
+    .comparison-arrow{position:absolute;top:50%;width:18px;height:30px;display:block;padding:0;border:0;border-radius:0;background:transparent;color:transparent;font-size:0;cursor:pointer;pointer-events:auto;transform:translateY(-50%);transition:opacity .2s}
+    .comparison-arrow:before{content:"";position:absolute;top:8px;width:11px;height:11px;border-top:1.5px solid #B47A25;border-right:1.5px solid #B47A25;transition:border-color .2s}
+    .comparison-arrow-prev{left:-28px}
+    .comparison-arrow-prev:before{left:5px;transform:rotate(-135deg)}
+    .comparison-arrow-next{right:-28px}
+    .comparison-arrow-next:before{right:5px;transform:rotate(45deg)}
+    .comparison-arrow:hover:before{border-color:var(--navy)}
     .comparison-arrow:disabled{opacity:0;pointer-events:none}
-    .comparison-arrow:focus-visible{outline:2px solid rgba(217,154,54,.7);outline-offset:2px}
-    @media(max-width:760px){.comparison-arrow{width:34px;height:48px;font-size:36px;background:rgba(255,255,255,.9)}.comparison-arrow-prev{transform:translateX(-15%)}.comparison-arrow-next{transform:translateX(15%)}}
+    .comparison-arrow:focus-visible{outline:1px solid rgba(217,154,54,.55);outline-offset:3px}
+    @media(max-width:760px){
+      .supplier-price-terms{margin-inline:16px}
+      .comparison-arrow{width:14px;height:26px}
+      .comparison-arrow:before{width:9px;height:9px;top:8px}
+      .comparison-arrow-prev{left:-17px}
+      .comparison-arrow-prev:before{left:3px}
+      .comparison-arrow-next{right:-17px}
+      .comparison-arrow-next:before{right:3px}
+    }
   </style>
 </head>
 <body>
