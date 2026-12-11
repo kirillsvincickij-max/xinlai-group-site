@@ -183,6 +183,84 @@
  .home-contact{margin-top:13px;text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.home-services-chevron,.home-links,.home-services-panel{transition:none!important}}
+
+/* Refined services dropdown */
+.home-services-panel{
+  top:calc(100% + 16px);
+  width:460px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+  padding:12px;
+  background:rgba(255,255,255,.98);
+  border:1px solid #E8EDF0;
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(16,43,73,.10);
+  backdrop-filter:blur(16px);
+}
+.home-services-panel:before{top:-17px;height:17px}
+.home-services-panel a{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:78px;
+  padding:13px 14px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:transparent;
+  text-decoration:none;
+  transition:background .2s,border-color .2s,transform .2s,color .2s;
+}
+.home-services-panel a:before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:2px;
+  height:0;
+  border-radius:2px;
+  background:#C98216;
+  transform:translateY(-50%);
+  transition:height .2s ease;
+}
+.home-services-panel a:hover{
+  background:#FAF8F3;
+  border-color:#E9D9BD;
+  color:#102B49;
+  transform:translateY(-1px);
+}
+.home-services-panel a:hover:before{height:25px}
+.home-services-panel b{font-size:.87rem;font-weight:650;line-height:1.35}
+.home-services-panel small{margin-top:5px;font-size:.72rem;line-height:1.45;color:#687987}
+@media(max-width:700px){
+  .home-services-panel{
+    position:static;
+    width:auto;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+    padding:10px 0 14px;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    background:transparent;
+    backdrop-filter:none;
+  }
+  .home-services-panel:before{display:none}
+  .home-services-panel a{
+    min-height:76px;
+    padding:11px 10px;
+    border:1px solid #E8EDF0;
+    border-radius:8px;
+    background:#F8F9FA;
+  }
+  .home-services-panel a b{font-size:.81rem;line-height:1.35}
+  .home-services-panel a small{font-size:.68rem;line-height:1.4;margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-services-panel a,.home-services-panel a:before{transition:none!important}
+}
+
 </style>
 </head>
 <body>
