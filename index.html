@@ -326,12 +326,37 @@
   }
 }
 </style>
+
+<style>
+/* Homepage services dropdown */
+.home-services-menu{position:relative;align-self:center}
+.home-services-menu>summary{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;white-space:nowrap;transition:color .2s}
+.home-services-menu>summary::-webkit-details-marker{display:none}
+.home-services-menu>summary:hover,.home-services-menu[open]>summary{color:var(--teal2)}
+.home-services-menu>summary span{font-size:15px;line-height:1;transition:transform .2s}
+.home-services-menu[open]>summary span{transform:rotate(180deg)}
+.home-services-panel{position:absolute;top:calc(100% + 20px);left:-22px;width:290px;padding:9px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 42px #102b4920;z-index:30}
+.home-services-panel:before{content:"";position:absolute;left:0;right:0;top:-21px;height:21px}
+.home-services-panel a{display:block;padding:12px 13px;border-radius:5px;color:var(--ink);transition:background .2s,color .2s}
+.home-services-panel a:hover{background:var(--pale);color:var(--navy)}
+.home-services-panel b{display:block;font-size:.84rem;font-weight:650}
+.home-services-panel small{display:block;margin-top:3px;color:var(--muted);font-size:.72rem;line-height:1.45}
+@media(max-width:700px){
+ .home-services-menu{align-self:stretch;width:100%;border-bottom:1px solid var(--line)}
+ .home-services-menu>summary{padding:12px 0;font-size:.95rem;justify-content:space-between}
+ .home-services-panel{position:static;width:auto;padding:3px 0 9px 12px;border:0;border-radius:0;box-shadow:none;background:transparent}
+ .home-services-panel:before{display:none}
+ .home-services-panel a{padding:10px 12px;border-left:1px solid #e6c58e;border-radius:0}
+ .home-services-panel a b{font-size:.88rem}
+ .home-services-panel a small{font-size:.74rem}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#top"><img src="assets/IMG_0324.png" alt=""><span><strong>XINLAI GROUP</strong><small>International Sourcing &amp; Trade</small></span></a>
 <button class="toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
-<nav class="links" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#about">О компании</a><a href="#process">Как работаем</a><a href="#geography">География</a><a class="btn" href="https://t.me/svbor_006" target="_blank" rel="noopener">Связаться</a></nav>
+<nav class="links" aria-label="Основная навигация"><details class="home-services-menu"><summary>Услуги <span aria-hidden="true">⌄</span></summary><div class="home-services-panel"><a href="/china-procurement/"><b>Закупка товаров в Китае</b><small>Сопровождение заказа под ключ</small></a><a href="/supplier-search/"><b>Поиск поставщиков</b><small>Фабрики и производители</small></a><a href="/quality-control/"><b>Контроль качества</b><small>Проверка товара перед отправкой</small></a><a href="/china-shipping/"><b>Доставка из Китая</b><small>Организация доставки в страны СНГ</small></a></div></details><a href="#about">О компании</a><a href="#process">Как работаем</a><a href="#geography">География</a><a class="btn" href="https://t.me/svbor_006" target="_blank" rel="noopener">Связаться</a></nav>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap"><span class="eyebrow">Ваш партнёр в Китае</span><h1>Надёжные поставки из Китая — <em>от поиска производителя до доставки</em></h1><p>Находим поставщиков, ведём переговоры, организуем закупку, контроль качества и доставку в Россию и страны СНГ.</p><div class="actions"><a class="btn" href="https://t.me/svbor_006" target="_blank" rel="noopener">Обсудить поставку&nbsp; →</a><a class="btn ghost" href="#services">Наши услуги</a></div><div class="hero-note">Сопровождение закупок и международной торговли</div></div></section>
