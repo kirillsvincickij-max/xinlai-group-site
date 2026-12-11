@@ -333,8 +333,8 @@
 .home-services-menu>summary{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;white-space:nowrap;transition:color .2s}
 .home-services-menu>summary::-webkit-details-marker{display:none}
 .home-services-menu>summary:hover,.home-services-menu[open]>summary{color:var(--teal2)}
-.home-services-menu>summary span{font-size:15px;line-height:1;transition:transform .2s}
-.home-services-menu[open]>summary span{transform:rotate(180deg)}
+.home-services-menu>summary .home-services-chevron{width:7px;height:7px;flex:0 0 7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .22s ease,color .22s ease;opacity:.8}
+.home-services-menu[open]>summary .home-services-chevron{transform:translateY(2px) rotate(225deg)}
 .home-services-panel{position:absolute;top:calc(100% + 20px);left:-22px;width:290px;padding:9px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 42px #102b4920;z-index:30}
 .home-services-panel:before{content:"";position:absolute;left:0;right:0;top:-21px;height:21px}
 .home-services-panel a{display:block;padding:12px 13px;border-radius:5px;color:var(--ink);transition:background .2s,color .2s}
@@ -356,7 +356,7 @@
 <header><div class="wrap nav">
 <a class="brand" href="#top"><img src="assets/IMG_0324.png" alt=""><span><strong>XINLAI GROUP</strong><small>International Sourcing &amp; Trade</small></span></a>
 <button class="toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
-<nav class="links" aria-label="Основная навигация"><details class="home-services-menu"><summary>Услуги <span aria-hidden="true">⌄</span></summary><div class="home-services-panel"><a href="/china-procurement/"><b>Закупка товаров в Китае</b><small>Сопровождение заказа под ключ</small></a><a href="/supplier-search/"><b>Поиск поставщиков</b><small>Фабрики и производители</small></a><a href="/quality-control/"><b>Контроль качества</b><small>Проверка товара перед отправкой</small></a><a href="/china-shipping/"><b>Доставка из Китая</b><small>Организация доставки в страны СНГ</small></a></div></details><a href="#about">О компании</a><a href="#process">Как работаем</a><a href="#geography">География</a><a class="btn" href="https://t.me/svbor_006" target="_blank" rel="noopener">Связаться</a></nav>
+<nav class="links" aria-label="Основная навигация"><details class="home-services-menu"><summary>Услуги <span class="home-services-chevron" aria-hidden="true"></span></summary><div class="home-services-panel"><a href="/china-procurement/"><b>Закупка товаров в Китае</b><small>Сопровождение заказа под ключ</small></a><a href="/supplier-search/"><b>Поиск поставщиков</b><small>Фабрики и производители</small></a><a href="/quality-control/"><b>Контроль качества</b><small>Проверка товара перед отправкой</small></a><a href="/china-shipping/"><b>Доставка из Китая</b><small>Организация доставки в страны СНГ</small></a></div></details><a href="#about">О компании</a><a href="#process">Как работаем</a><a href="#geography">География</a><a class="btn" href="https://t.me/svbor_006" target="_blank" rel="noopener">Связаться</a></nav>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap"><span class="eyebrow">Ваш партнёр в Китае</span><h1>Надёжные поставки из Китая — <em>от поиска производителя до доставки</em></h1><p>Находим поставщиков, ведём переговоры, организуем закупку, контроль качества и доставку в Россию и страны СНГ.</p><div class="actions"><a class="btn" href="https://t.me/svbor_006" target="_blank" rel="noopener">Обсудить поставку&nbsp; →</a><a class="btn ghost" href="#services">Наши услуги</a></div><div class="hero-note">Сопровождение закупок и международной торговли</div></div></section>
