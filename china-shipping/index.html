@@ -144,6 +144,27 @@
     .service-card:hover .service-image{transform:scale(1.055);filter:blur(.8px) saturate(.94) contrast(.95)}
     @media(max-width:760px){.hero-photo img,.service-image,.partner-photo img{filter:blur(.9px) saturate(.88) contrast(.94)}}
  
+    /* Slim transparent corner arrows for shipping factors */
+    .shipping-factors{position:relative;margin-inline:28px}
+    .shipping-factors .comparison-arrows{position:absolute;inset:0;pointer-events:none;z-index:3}
+    .shipping-factors .comparison-arrow{position:absolute;top:50%;width:18px;height:30px;display:block;padding:0;border:0;border-radius:0;background:transparent;color:transparent;font-size:0;cursor:pointer;pointer-events:auto;transform:translateY(-50%);transition:opacity .2s}
+    .shipping-factors .comparison-arrow:before{content:"";position:absolute;top:8px;width:11px;height:11px;border-top:1.5px solid #B47A25;border-right:1.5px solid #B47A25;transition:border-color .2s}
+    .shipping-factors .comparison-arrow-prev{left:-28px}
+    .shipping-factors .comparison-arrow-prev:before{left:5px;transform:rotate(-135deg)}
+    .shipping-factors .comparison-arrow-next{right:-28px}
+    .shipping-factors .comparison-arrow-next:before{right:5px;transform:rotate(45deg)}
+    .shipping-factors .comparison-arrow:hover:before{border-color:var(--navy)}
+    .shipping-factors .comparison-arrow:disabled{opacity:0;pointer-events:none}
+    .shipping-factors .comparison-arrow:focus-visible{outline:1px solid rgba(217,154,54,.55);outline-offset:3px}
+    @media(max-width:760px){
+      .shipping-factors{margin-inline:16px}
+      .shipping-factors .comparison-arrow{width:14px;height:26px}
+      .shipping-factors .comparison-arrow:before{width:9px;height:9px;top:8px}
+      .shipping-factors .comparison-arrow-prev{left:-17px}
+      .shipping-factors .comparison-arrow-prev:before{left:3px}
+      .shipping-factors .comparison-arrow-next{right:-17px}
+      .shipping-factors .comparison-arrow-next:before{right:3px}
+    }
   </style>
 </head>
 <body>
@@ -169,7 +190,7 @@
 </div><div class="carousel-controls"><span class="carousel-hint">Листайте, чтобы увидеть этапы перевозки</span><div class="carousel-buttons"><button class="carousel-button" type="button" id="servicePrev" aria-label="Предыдущие этапы">←</button><button class="carousel-button" type="button" id="serviceNext" aria-label="Следующие этапы">→</button></div></div></div></div></section>
 <section class="section"><div class="container partner-grid"><div class="partner-photo"><img src="https://images.unsplash.com/photo-1712578585447-2bab142270b0?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="Морское судно с контейнерами в международном порту" loading="lazy"></div><div class="partner-copy"><span class="eyebrow">Единая цепочка поставки</span><h2>Связываем закупку и логистику в один процесс</h2><p>Если вы заказываете товар через XINLAI GROUP, можем координировать этапы после выкупа и проверки продукции, чтобы передача груза в логистику была согласована с ходом закупки.</p><p>Также можно обсудить отдельную задачу по организации доставки уже приобретённого товара. Возможность и условия зависят от расположения груза и параметров перевозки.</p><a class="text-link" href="/china-procurement/">Посмотреть закупку под ключ <span>↗</span></a></div></div></section>
 <section class="section section-soft" id="stages"><div class="container steps-wrap"><div class="steps-intro"><span class="eyebrow">Порядок работы</span><h2>От данных о грузе до получения</h2><p>Конкретный маршрут и набор этапов подтверждаются после уточнения характеристик груза и пункта назначения.</p></div><div class="steps"><article class="step"><h3>Запрос</h3><p>Получаем данные о товаре, весе, объёме и месте отправки.</p></article><article class="step"><h3>Расчёт</h3><p>Уточняем возможные варианты маршрута, сроки и стоимость.</p></article><article class="step"><h3>Согласование</h3><p>Фиксируем условия перевозки и порядок взаимодействия.</p></article><article class="step"><h3>Отправка</h3><p>Координируем передачу груза и его отправление.</p></article><article class="step"><h3>Получение</h3><p>Согласуем информацию о прибытии и выдаче груза.</p></article></div></div></section>
-<section class="section"><div class="container"><div class="section-heading"><span class="eyebrow">Что влияет на расчёт</span><h2>Стоимость и сроки зависят от параметров груза</h2><p>Точный расчёт возможен после получения исходных данных и подтверждения доступного маршрута.</p></div><div class="service-carousel shipping-factors"><div class="service-track"><article class="service-card"><span class="service-kicker">Характеристики</span><h3>Вес и объём</h3><p>Габариты, общий вес, количество мест и тип упаковки.</p></article><article class="service-card"><span class="service-kicker">Категория</span><h3>Тип товара</h3><p>Особенности продукции, ограничения и специальные условия обработки, если они применимы.</p></article><article class="service-card"><span class="service-kicker">География</span><h3>Пункт назначения</h3><p>Город и страна получения, доступность маршрута и инфраструктуры.</p></article><article class="service-card"><span class="service-kicker">Сроки</span><h3>Требования к доставке</h3><p>Желаемый срок, допустимые варианты перевозки и дополнительные услуги.</p></article></div></div></div></section>
+<section class="section"><div class="container"><div class="section-heading"><span class="eyebrow">Что влияет на расчёт</span><h2>Стоимость и сроки зависят от параметров груза</h2><p>Точный расчёт возможен после получения исходных данных и подтверждения доступного маршрута.</p></div><div class="service-carousel shipping-factors"><div class="service-track" id="shippingFactorsTrack"><article class="service-card"><span class="service-kicker">Характеристики</span><h3>Вес и объём</h3><p>Габариты, общий вес, количество мест и тип упаковки.</p></article><article class="service-card"><span class="service-kicker">Категория</span><h3>Тип товара</h3><p>Особенности продукции, ограничения и специальные условия обработки, если они применимы.</p></article><article class="service-card"><span class="service-kicker">География</span><h3>Пункт назначения</h3><p>Город и страна получения, доступность маршрута и инфраструктуры.</p></article><article class="service-card"><span class="service-kicker">Сроки</span><h3>Требования к доставке</h3><p>Желаемый срок, допустимые варианты перевозки и дополнительные услуги.</p></article></div><div class="comparison-arrows"><button class="comparison-arrow comparison-arrow-prev" type="button" id="shippingFactorsPrev" aria-label="Предыдущие параметры"><span aria-hidden="true">‹</span></button><button class="comparison-arrow comparison-arrow-next" type="button" id="shippingFactorsNext" aria-label="Следующие параметры"><span aria-hidden="true">›</span></button></div></div></div></section>
 <section class="faq-section"><div class="container faq-layout"><div class="faq-intro"><span class="eyebrow">FAQ</span><h2>Частые вопросы</h2><p>Коротко отвечаем на важные вопросы об организации доставки.</p></div><div class="faq-list">
 <details><summary>В какие страны возможна доставка?</summary><p>Рассматриваем доставку в Россию и другие страны СНГ. Фактическая доступность маршрута и условия перевозки уточняются под конкретный груз.</p></details>
 <details><summary>Каким способом доставляется груз?</summary><p>Способ перевозки зависит от типа товара, объёма, сроков, пункта назначения и доступности логистических партнёров. Возможные варианты обсуждаются при расчёте.</p></details>
@@ -210,6 +231,29 @@
         next.disabled = track.scrollLeft >= end;
         prev.style.opacity = prev.disabled ? '.4' : '1';
         next.style.opacity = next.disabled ? '.4' : '1';
+      };
+      prev.addEventListener('click', () => track.scrollBy({left: -stepSize(), behavior: 'smooth'}));
+      next.addEventListener('click', () => track.scrollBy({left: stepSize(), behavior: 'smooth'}));
+      track.addEventListener('scroll', updateButtons, {passive: true});
+      window.addEventListener('resize', updateButtons);
+      updateButtons();
+    })();
+  </script>
+  <script>
+    (() => {
+      const track = document.getElementById('shippingFactorsTrack');
+      const prev = document.getElementById('shippingFactorsPrev');
+      const next = document.getElementById('shippingFactorsNext');
+      if (!track || !prev || !next) return;
+      const stepSize = () => {
+        const card = track.querySelector('.service-card');
+        if (!card) return track.clientWidth;
+        return card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || 0);
+      };
+      const updateButtons = () => {
+        const end = track.scrollWidth - track.clientWidth - 2;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= end;
       };
       prev.addEventListener('click', () => track.scrollBy({left: -stepSize(), behavior: 'smooth'}));
       next.addEventListener('click', () => track.scrollBy({left: stepSize(), behavior: 'smooth'}));
