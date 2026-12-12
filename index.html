@@ -429,6 +429,33 @@
 }
 
 </style>
+
+<style>
+/* Mobile geography: restore the softer map treatment and blend it into the preceding navy section. */
+@media(max-width:700px){
+  #geography{
+    background:linear-gradient(180deg,#102B49 0%,#102B49 10%,#0d263f 32%,#0a2034 62%,#081b2c 100%);
+  }
+  #geography .geo-map-stage{
+    background:transparent;
+    filter:saturate(.78);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.16) 12%,#000 34%,#000 86%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.16) 12%,#000 34%,#000 86%,transparent 100%);
+  }
+  #geography .geo-map-svg .country{stroke-opacity:.38 !important}
+  #geography .geo-map-svg .country-russia{fill-opacity:.15 !important;stroke-opacity:.52 !important;filter:none !important}
+  #geography .geo-map-svg .country-china{fill-opacity:.76 !important;stroke-opacity:.78 !important;stroke-width:1.35 !important;filter:none !important}
+  #geography .geo-map-svg .country-kazakhstan,
+  #geography .geo-map-svg .country-mongolia{fill-opacity:.16 !important;stroke-opacity:.62 !important;filter:none !important}
+  #geography .geo-map-svg .country-cis{fill-opacity:.16 !important;stroke-opacity:.58 !important;filter:none !important}
+  #geography .geo-map-svg .route-line{stroke-opacity:.64 !important;stroke-width:1.45 !important}
+  #geography .geo-map-svg .route-dash{stroke-opacity:.42 !important;stroke-width:.6 !important}
+  #geography .geo-map-svg .route-particle{opacity:.72 !important;filter:none !important}
+  #geography .geo-map-svg .city-halo{opacity:.055 !important;filter:none !important}
+  #geography .geo-map-svg .city-pulse{opacity:.42 !important}
+  #geography .geo-map-svg .city-core{opacity:.82 !important;filter:none !important}
+}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
