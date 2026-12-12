@@ -5,17 +5,20 @@
     <meta name="google-site-verification" content="zwoGKY31iLwd2AV0gn7Fma-PUmVFxwEn2DFJLBwkp0g" />
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102B49">
-<link rel="icon" type="image/png" sizes="256x256" href="/favicon.png?v=2">
-<link rel="apple-touch-icon" sizes="512x512" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="256x256" href="/favicon.png">
+<link rel="alternate icon" type="image/png" href="/assets/IMG_0324.png">
+<link rel="apple-touch-icon" href="/assets/IMG_0324.png">
 <meta name="description" content="Поиск поставщиков в Китае, закупка товаров, переговоры с фабриками и контроль качества. Организация доставки в страны СНГ через логистических партнёров. XINLAI GROUP.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="googlebot" content="index,follow">
-<link rel="canonical" href="https://xinlai-group-site-uvqqqimjc-kirill-71bf.vercel.app/">
+<link rel="canonical" href="https://xinlai-group-site-git-design-china-procurement-b2b-kirill-71bf.vercel.app/">
+<meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="XINLAI GROUP">
 <meta property="og:title" content="XINLAI GROUP — поставки и поиск поставщиков в Китае">
 <meta property="og:description" content="Поиск производителей, закупка и контроль качества в Китае. Организация доставки в страны СНГ через логистических партнёров.">
-<meta property="og:url" content="https://xinlai-group-site-uvqqqimjc-kirill-71bf.vercel.app/">
+<meta property="og:url" content="https://xinlai-group-site-git-design-china-procurement-b2b-kirill-71bf.vercel.app/">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="XINLAI GROUP — поставки из Китая">
 <meta name="twitter:description" content="Поиск поставщиков, закупка и контроль качества в Китае. Доставка в страны СНГ через логистических партнёров.">
 <title>Поставки из Китая и поиск поставщиков — XINLAI GROUP</title>
@@ -323,12 +326,115 @@
   }
 }
 </style>
+
+<style>
+/* Homepage services dropdown */
+.home-services-menu{position:relative;align-self:center}
+.home-services-menu>summary{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;white-space:nowrap;transition:color .2s}
+.home-services-menu>summary::-webkit-details-marker{display:none}
+.home-services-menu>summary:hover,.home-services-menu[open]>summary{color:var(--teal2)}
+.home-services-menu>summary .home-services-chevron{width:7px;height:7px;flex:0 0 7px;border-right:1.4px solid currentColor;border-bottom:1.4px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .22s ease,color .22s ease;opacity:.8}
+.home-services-menu[open]>summary .home-services-chevron{transform:translateY(2px) rotate(225deg)}
+.home-services-panel{position:absolute;top:calc(100% + 20px);left:-22px;width:290px;padding:9px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 18px 42px #102b4920;z-index:30}
+.home-services-panel:before{content:"";position:absolute;left:0;right:0;top:-21px;height:21px}
+.home-services-panel a{display:block;padding:12px 13px;border-radius:5px;color:var(--ink);transition:background .2s,color .2s}
+.home-services-panel a:hover{background:var(--pale);color:var(--navy)}
+.home-services-panel b{display:block;font-size:.84rem;font-weight:650}
+.home-services-panel small{display:block;margin-top:3px;color:var(--muted);font-size:.72rem;line-height:1.45}
+@media(max-width:700px){
+ .home-services-menu{align-self:stretch;width:100%;border-bottom:1px solid var(--line)}
+ .home-services-menu>summary{padding:12px 0;font-size:.95rem;justify-content:space-between}
+ .home-services-panel{position:static;width:auto;padding:3px 0 9px 12px;border:0;border-radius:0;box-shadow:none;background:transparent}
+ .home-services-panel:before{display:none}
+ .home-services-panel a{padding:10px 12px;border-left:1px solid #e6c58e;border-radius:0}
+ .home-services-panel a b{font-size:.88rem}
+ .home-services-panel a small{font-size:.74rem}
+}
+
+/* Refined services dropdown */
+.home-services-panel{
+  top:calc(100% + 16px);
+  width:460px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+  padding:12px;
+  background:rgba(255,255,255,.98);
+  border:1px solid #E8EDF0;
+  border-radius:12px;
+  box-shadow:0 12px 30px rgba(16,43,73,.10);
+  backdrop-filter:blur(16px);
+}
+.home-services-panel:before{top:-17px;height:17px}
+.home-services-panel a{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:78px;
+  padding:13px 14px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:transparent;
+  text-decoration:none;
+  transition:background .2s,border-color .2s,transform .2s,color .2s;
+}
+.home-services-panel a:before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:50%;
+  width:2px;
+  height:0;
+  border-radius:2px;
+  background:#C98216;
+  transform:translateY(-50%);
+  transition:height .2s ease;
+}
+.home-services-panel a:hover{
+  background:#FAF8F3;
+  border-color:#E9D9BD;
+  color:#102B49;
+  transform:translateY(-1px);
+}
+.home-services-panel a:hover:before{height:25px}
+.home-services-panel b{font-size:.87rem;font-weight:650;line-height:1.35}
+.home-services-panel small{margin-top:5px;font-size:.72rem;line-height:1.45;color:#687987}
+@media(max-width:700px){
+  .home-services-panel{
+    position:static;
+    width:auto;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:7px;
+    padding:10px 0 14px;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    background:transparent;
+    backdrop-filter:none;
+  }
+  .home-services-panel:before{display:none}
+  .home-services-panel a{
+    min-height:76px;
+    padding:11px 10px;
+    border:1px solid #E8EDF0;
+    border-radius:8px;
+    background:#F8F9FA;
+  }
+  .home-services-panel a b{font-size:.81rem;line-height:1.35}
+  .home-services-panel a small{font-size:.68rem;line-height:1.4;margin-top:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home-services-panel a,.home-services-panel a:before{transition:none!important}
+}
+
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#top"><img src="assets/IMG_0324.png" alt=""><span><strong>XINLAI GROUP</strong><small>International Sourcing &amp; Trade</small></span></a>
 <button class="toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
-<nav class="links" aria-label="Основная навигация"><a href="#services">Услуги</a><a href="#about">О компании</a><a href="#process">Как работаем</a><a href="#geography">География</a><a class="btn" href="https://t.me/svbor_006" target="_blank" rel="noopener">Связаться</a></nav>
+<nav class="links" aria-label="Основная навигация"><details class="home-services-menu"><summary>Услуги <span class="home-services-chevron" aria-hidden="true"></span></summary><div class="home-services-panel"><a href="/china-procurement/"><b>Закупка товаров в Китае</b><small>Сопровождение заказа под ключ</small></a><a href="/supplier-search/"><b>Поиск поставщиков</b><small>Фабрики и производители</small></a><a href="/quality-control/"><b>Контроль качества</b><small>Проверка товара перед отправкой</small></a><a href="/china-shipping/"><b>Доставка из Китая</b><small>Организация доставки в страны СНГ</small></a></div></details><a href="#about">О компании</a><a href="#process">Как работаем</a><a href="#geography">География</a><a class="btn" href="https://t.me/svbor_006" target="_blank" rel="noopener">Связаться</a></nav>
 </div></header>
 <main id="top">
 <section class="hero"><div class="wrap"><span class="eyebrow">Ваш партнёр в Китае</span><h1>Надёжные поставки из Китая — <em>от поиска производителя до доставки</em></h1><p>Находим поставщиков, ведём переговоры, организуем закупку, контроль качества и доставку в Россию и страны СНГ.</p><div class="actions"><a class="btn" href="https://t.me/svbor_006" target="_blank" rel="noopener">Обсудить поставку&nbsp; →</a><a class="btn ghost" href="#services">Наши услуги</a></div><div class="hero-note">Сопровождение закупок и международной торговли</div></div></section>
